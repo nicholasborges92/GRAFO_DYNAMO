@@ -1,0 +1,2242 @@
+{
+  "Uuid": "ad636f38-8230-4124-a557-3047ab7270de",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Quantitativos",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [
+    {
+      "Id": "fa3892d9d5604959b90cbba0767fa306",
+      "Name": "Tabela do quantitativo",
+      "Type": "unknown",
+      "InitialValue": "",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "16e29ce98ac74cbc87271d50e7143898",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "65d9463567c1465794b7ac49a165bbf5",
+          "Name": "string",
+          "Description": "String to search in\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "345de2c5e50f48e9ab1f5fd4c3cc505e",
+          "Name": "searchFor",
+          "Description": "Substring to search for\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "bfb38ab51e604e47932a26217fe7d365",
+          "Name": "ignoreCase",
+          "Description": "Whether or not comparison takes case into account\n\nbool\nDefault value : false",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8c54d3eedd3b4d398e6552efa07fbb29",
+          "Name": "bool",
+          "Description": "Whether the string contains the substring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSCore.String.Contains@string,string,bool",
+      "Replication": "Longest",
+      "Description": "Determines if the given string contains the given substring.\n\nString.Contains (string: string, searchFor: string, ignoreCase: bool = false): bool"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "def eh_volume(obj):\r\n    try:\r\n        interno = obj.InternalDBObject.GetType().Name\r\n    except:\r\n        interno = \"\"\r\n    return \"Volume\" in obj.GetType().Name or \"Volume\" in interno\r\n\r\ndef partes_descricao(obj):\r\n    texto = obj.InternalDBObject.Description or \"\"\r\n    return [p.strip() for p in texto.split(\";\") if p.strip()]\r\n\r\ndef dividir(obj):\r\n    # só divide TIN Volume Surface com duas descrições separadas por \";\"\r\n    return eh_volume(obj) and len(partes_descricao(obj)) >= 2\r\n\r\nobjs = IN[0]\r\n\r\nif len(objs) == 1 and isinstance(objs[0], list):\r\n    objs = objs[0]\r\n\r\ntipos = []\r\n\r\nfor obj in objs:\r\n    nome = obj.GetType().FullName\r\n    tipos.append(nome)\r\n\r\n    # linha dividida em duas: repete o tipo\r\n    if dividir(obj):\r\n        tipos.append(nome)\r\n\r\nOUT = tipos",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "3a11fccf42c74789971fae5fc5cb8b4c",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "51d6a02d6e164867acf01e461260f9a9",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f86db763b44b42dc94c65f5181c164b1",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "0549402bbcd24f76b101fb590a7b8c4a",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "e47da96482f64d4581f45c7df6b7458d",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "890ac635d6564c6e8673e29ce017a36d",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "8e8f9eae39c345eeadf4dba5de3b61f7",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f334fa48e2b34294be88b1651d7271e0",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "TinSurface"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "ed083149040b4765b7826d507d17a7d0",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "ed109039aa64401aaebce1ea554864b2",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "31e4ca5c1dfc419a88a9d1452b36151b",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "def eh_volume(obj):\r\n    try:\r\n        interno = obj.InternalDBObject.GetType().Name\r\n    except:\r\n        interno = \"\"\r\n    return \"Volume\" in obj.GetType().Name or \"Volume\" in interno\r\n\r\ndef partes_descricao(obj):\r\n    texto = obj.InternalDBObject.Description or \"\"\r\n    return [p.strip() for p in texto.split(\";\") if p.strip()]\r\n\r\ndef dividir(obj):\r\n    # só divide TIN Volume Surface com duas descrições separadas por \";\"\r\n    return eh_volume(obj) and len(partes_descricao(obj)) >= 2\r\n\r\nsurfaces = IN[0]\r\n\r\n# Remove o nível externo da lista\r\nif len(surfaces) == 1 and isinstance(surfaces[0], list):\r\n    surfaces = surfaces[0]\r\n\r\ndescriptions = []\r\n\r\nfor obj in surfaces:\r\n    if dividir(obj):\r\n        partes = partes_descricao(obj)\r\n        descriptions.append(partes[0])\r\n        descriptions.append(partes[1])\r\n    else:\r\n        partes = partes_descricao(obj)\r\n\r\n        # uma só descrição: mantém sem dividir\r\n        if eh_volume(obj) and len(partes) == 1:\r\n            descriptions.append(partes[0])\r\n        else:\r\n            descriptions.append(obj.InternalDBObject.Description)\r\n\r\nOUT = descriptions",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "f0775ec3064c42608b9762c50e6402c7",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "96acc744daca4e6592dba3a9bc8fee4b",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "661c4038ee7f4bcd9e840afbab013fb9",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "02f49083dd5348e3b705a1c804433ea7",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "5962c3d0a085431fbed2ea459b0949a0",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "89770900be4e452eb34db3ea47aacb55",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "Autodesk.Civil.DynamoNodes.Surfaces, Civil3DNodesUI",
+      "Id": "c16cd6c2683c48808d6b14b68086ddae",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "3018819133f84159bfcea8674ccdbf92",
+          "Name": "document",
+          "Description": "Document",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0149d4117ee74b40947a73bf551d1803",
+          "Name": "Surface[]",
+          "Description": "Surfaces in document",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Returns all surfaces in the given document"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "4d517ecaf20b432d8cd3ec1f9cda0786",
+      "NodeType": "FunctionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2bd63da87bb849e3804b65ae9dd5991a",
+          "Name": "Document",
+          "Description": "Current document",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.AutoCAD.DynamoNodes.Document.Current",
+      "Replication": "Auto",
+      "Description": "Returns the current document\n\nDocument.Current: Document"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "def eh_volume(obj):\r\n    try:\r\n        interno = obj.InternalDBObject.GetType().Name\r\n    except:\r\n        interno = \"\"\r\n    return \"Volume\" in obj.GetType().Name or \"Volume\" in interno\r\n\r\ndef partes_descricao(obj):\r\n    texto = obj.InternalDBObject.Description or \"\"\r\n    return [p.strip() for p in texto.split(\";\") if p.strip()]\r\n\r\ndef dividir(obj):\r\n    # só divide TIN Volume Surface com duas descrições separadas por \";\"\r\n    return eh_volume(obj) and len(partes_descricao(obj)) >= 2\r\n\r\nsurfaces = IN[0]\r\n\r\n# Remove o nível externo da lista\r\nif len(surfaces) == 1 and isinstance(surfaces[0], list):\r\n    surfaces = surfaces[0]\r\n\r\ncodes = []\r\n\r\nfor obj in surfaces:\r\n    nome = obj.InternalDBObject.Name\r\n\r\n    if dividir(obj):\r\n        codes.append(nome + \".01\")\r\n        codes.append(nome + \".02\")\r\n    else:\r\n        codes.append(nome)\r\n\r\nOUT = codes",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "39569b079edc4237b67dc892a1758866",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "29e6f13b01b04f0fa26227036af330bd",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "d0babada2a894496ac70bd885c49f346",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "7ce2080b43b249858b60a12db2ab57bd",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "e8237fd176254539b93284cbf872d63f",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8b15c52b91a64b47baf1b0042e86c2ed",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Logic.RefactoredIf, CoreNodeModels",
+      "Id": "c5b626387f0e4432901fe065ab05537d",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "749ffc0e0678439c80b4f42a1e183caf",
+          "Name": "test",
+          "Description": "Boolean test",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8ff6915e18db4efe8011f924957a6967",
+          "Name": "true",
+          "Description": "Returned if test is true",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "3bb05a90565c4a3da3b66606828f26ce",
+          "Name": "false",
+          "Description": "Returned if test is false",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6aff3525b126469fbef4f2e2791642e6",
+          "Name": "result",
+          "Description": "Result block produced",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Longest",
+      "Description": "Returns the result of either True or False input depending on what boolean value is toggled in the test input. Supports recursion which requires that only a single branch be executed. It's critical that that both True and False branches are isolated and do not interact with each other!"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "715f9bcdc8334f4b9843a9cf0e0f16a1",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "0918d540e3ab417694c575e23030fdf3",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "m²"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "36511fbb612d4e328cf59a8d2296af0c",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f587e3debe6a4849b145340b86b72402",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "m³"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "a8ef7e1d70ae4d1d9bd06a1c1dd5f66e",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "8ca4f64c8a5c4ba89b321807b7625809",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "2289d81a0576444b8c8e52364d5c29d1",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.CreateList, CoreNodeModels",
+      "VariableInputPorts": true,
+      "Id": "4bef4de36a8a4fce8d6e95f69a06494d",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "8697cb34a7074b16b9edf70358529053",
+          "Name": "item0",
+          "Description": "Item Index #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9f3b241b784f4a30b2984f33dd8feda9",
+          "Name": "item1",
+          "Description": "Item Index #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2b26699b89274acd96a30088a9776920",
+          "Name": "item2",
+          "Description": "Item Index #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "76fe772402ab4c62a47ad4432bb575e5",
+          "Name": "item3",
+          "Description": "Item Index #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "58c23f4ae7b74873bd7aebc0adb59217",
+          "Name": "list",
+          "Description": "A list (type: var[]..[])",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Makes a new list from the given inputs"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "e80d9c0ecf524cf6b4fc21900a52cc89",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "6542e330945846d0aeb95a9552b2c885",
+          "Name": "filePath",
+          "Description": "string",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fc42f1d215a940ac9456087741afcae6",
+          "Name": "sheetName",
+          "Description": "string",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "883498a3842549d6a4cbcc7102d7d7c3",
+          "Name": "data",
+          "Description": "var[][]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "29a77cc65f7641ccb56f9fc6587f9b40",
+          "Name": "startRow",
+          "Description": "int\nDefault value : 0",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "7bc19661890843de9c09d79e6f462942",
+          "Name": "startColumn",
+          "Description": "int\nDefault value : 0",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "08c189c2b5b5497c932bc8e5569d77fd",
+          "Name": "overWrite",
+          "Description": "bool\nDefault value : false",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "73c4615deac94e3ebc5dcbbb8c950691",
+          "Name": "writeAsString",
+          "Description": "bool\nDefault value : false",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "72f8853e0f514e0f98fb8f9095cd0994",
+          "Name": "bool",
+          "Description": "bool",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "DSOffice.Data.OpenXMLExportExcel@string,string,var[][],int,int,bool,bool",
+      "Replication": "Auto",
+      "Description": "Data.OpenXMLExportExcel (filePath: string, sheetName: string, data: var[][], startRow: int = 0, startColumn: int = 0, overWrite: bool = false, writeAsString: bool = false): bool"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 412.22669462187844,
+      "SerializedHeight": 48.6823855685291,
+      "Id": "65651caa34e44c498e1d3bc009dcaa89",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "89be254077e248e3868ef4e72799c89c",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "D:\\Users\\Felipe\\MestradoNicholasBorges\\RelatorioSuperficies.xlsx"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "b51068bf2fd145f1b278d9128d811932",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c0d2e0719eed4deaaf268cecbc9985cc",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "Superficies"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "3cc9fa63cdf04f37866ef3f2975a34bb",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2ba4f4fb269145d3bd0283db06018967",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "9c477d5e07aa40df9c8e5f5a296cce3f",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c93f9f852c16461f9921b59b14cde6e1",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number.",
+      "InputValue": 0.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "09d8c83485bd407faef8f8304571963d",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4f7d65d0a5c949f88bbb689c6f48d780",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": true
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "942a8494e2c34669864872956457d0ae",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d31fddb0d33d4b51bdd9093227c2e244",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 388.35057287487075,
+      "SerializedHeight": 48.27299493795283,
+      "Id": "c68c69c091b64260b378ef2e9627d184",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d02ae43ba896411bb686e43911a3ad4c",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": "Volume01,Estrada_Datum"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSVarArgFunction, DynamoCore",
+      "FunctionSignature": "DSCore.String.Split@string,string[]",
+      "FunctionType": "VariableArgument",
+      "Id": "9089e10c02e54566853e32ee638016f7",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "ff93c73bf26a49b780c010fb1bc7c850",
+          "Name": "string",
+          "Description": "String to split up\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c284afac051c441497a1503d312f997c",
+          "Name": "separator0",
+          "Description": "Strings that, if present, determine the end and start of a split.\n\nstring[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f7f3dead973a46a3b05f0da807246c47",
+          "Name": "strings",
+          "Description": "List of strings made from the input string",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Divides a single string into a list of strings, with divisions determined by the given separator strings.\n\nString.Split (string: string, separators: string[]): string[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "SerializedWidth": 0.0,
+      "SerializedHeight": 0.0,
+      "Id": "cd1db71b58e747eb871ac30d4e89dfc3",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d18a6944134b43bca0b6a027fee535bc",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string.",
+      "InputValue": ","
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "surfaces = IN[0]\r\nnames = IN[1]\r\n\r\n# Remove um nível de lista, caso a entrada venha aninhada\r\nif len(surfaces) > 0 and isinstance(surfaces[0], list):\r\n    surfaces = surfaces[0]\r\n\r\nselected = []\r\n\r\nfor surface in surfaces:\r\n    surface_name = surface.InternalDBObject.Name\r\n\r\n    if surface_name in names:\r\n        selected.append(surface)\r\n\r\nOUT = selected",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "7f3138ed8e9e4dfb9bc4b41d2e222c5e",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "d2fae51847184968b46abf8a7b5525b2",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "88457e3c9a6147ebad48920577a837ee",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "146f1c437bed4409a21556c869e61ba8",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "3a7869e8129f406d8a6e30bd49e8ec25",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "74b4106ab44049a499ca03532fac06e8",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "95c49c1b887249ec981bc6fcbda721f1",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "6b3ccff8efad499b91567f4588aa657b",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "cc31fe0f848140f8be95943907d0db1d",
+          "Name": "surface",
+          "Description": "Autodesk.Civil.DynamoNodes.Surface",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "3fa1fd2213144136a4bcbd7b81400d02",
+          "Name": "Area 2D",
+          "Description": "Two-dimensional area of the surface",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1a79e5f16a924040939afb1089b0ce07",
+          "Name": "Area 3D",
+          "Description": "Three-dimensional area of the surface",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "FunctionSignature": "Autodesk.Civil.DynamoNodes.Surface.Area",
+      "Replication": "Longest",
+      "Description": "Returns the area of a surface\n\nSurface.Area ( ): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "a4ee9dba61bf4d678d70ca69000a2578",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "643d44ee26ae4692af210d3d822b10be",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "69033cbc560f42af9453935e270f9f4b",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "48b23f58b580434691e49d54ad8d8a79",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "78b7c3fab6f14381bb34853d4f529d53",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ffc0956acccb410da79a634ab7e014dc",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "def eh_volume(obj):\r\n    try:\r\n        interno = obj.InternalDBObject.GetType().Name\r\n    except:\r\n        interno = \"\"\r\n    return \"Volume\" in obj.GetType().Name or \"Volume\" in interno\r\n\r\ndef partes_descricao(obj):\r\n    texto = obj.InternalDBObject.Description or \"\"\r\n    return [p.strip() for p in texto.split(\";\") if p.strip()]\r\n\r\ndef dividir(obj):\r\n    # só divide TIN Volume Surface com duas descrições separadas por \";\"\r\n    return eh_volume(obj) and len(partes_descricao(obj)) >= 2\r\n\r\ndef ler(props, nomes):\r\n    for n in nomes:\r\n        try:\r\n            return getattr(props, n)\r\n        except:\r\n            continue\r\n    return None\r\n\r\ndef maior(a, b):\r\n    valores = [v for v in (a, b) if v is not None]\r\n    return max(valores) if valores else None\r\n\r\nsurfaces = IN[0]\r\n\r\n# Remove o nível extra da lista\r\nif len(surfaces) > 0 and isinstance(surfaces[0], list):\r\n    surfaces = surfaces[0]\r\n\r\nvolumes = []\r\n\r\nfor obj in surfaces:\r\n    surface = obj.InternalDBObject\r\n\r\n    if eh_volume(obj):\r\n        try:\r\n            props = surface.GetVolumeProperties()\r\n            corte = ler(props, [\"AdjustedCutVolume\", \"CutVolume\", \"UnadjustedCutVolume\"])\r\n            aterro = ler(props, [\"AdjustedFillVolume\", \"FillVolume\", \"UnadjustedFillVolume\"])\r\n        except:\r\n            corte = None\r\n            aterro = None\r\n\r\n        if dividir(obj):\r\n            # duas linhas: [corte, aterro]\r\n            volumes.append([corte, aterro])\r\n        else:\r\n            # uma linha: maior valor entre corte e aterro\r\n            volumes.append([maior(corte, aterro)])\r\n    else:\r\n        try:\r\n            props = surface.GetVolumeProperties()\r\n            volumes.append(props.AdjustedNetVolume)\r\n        except:\r\n            volumes.append(None)\r\n\r\nOUT = volumes",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "574c480618d94ad8ab2356e5b31a3bcf",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "3594fe9c117146bc82a5fc2af01e4dc3",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "9320af157c3c45308acec8d3502bc9f5",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "cfefd170a3a74996a19bf1b4dc83decd",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "c691ddbaa3224889982bd22297ef08ec",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8f56db87e210433e96a7bf1d510d0ce4",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "areas = IN[0]\r\nvolumes = IN[1]\r\n\r\n# Remove níveis externos de lista das áreas\r\nwhile isinstance(areas, list) and len(areas) == 1 and isinstance(areas[0], list):\r\n    areas = areas[0]\r\n\r\n# volumes: um item por superfície (número, None ou [corte, aterro])\r\nquantidades = []\r\n\r\nfor i in range(len(volumes)):\r\n    v = volumes[i]\r\n\r\n    if isinstance(v, list):\r\n        # TIN Volume Surface: duas linhas (corte e aterro)\r\n        quantidades.extend(v)\r\n    elif i < len(areas) and areas[i] is not None:\r\n        quantidades.append(areas[i])\r\n    else:\r\n        quantidades.append(v)\r\n\r\nOUT = quantidades",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "e34ec15d9ecd4b8a82e5b76b4c772da6",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "ed620a4329074761846c40404b69e6ba",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e4056db5e49041f480eaa724ffaf72fc",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4e90c829ed7d4951b4fdae22c5e87881",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "dados = IN[0]\r\n\r\nwhile isinstance(dados, list) and len(dados) == 1 and isinstance(dados[0], list):\r\n    dados = dados[0]\r\n\r\ncodigos = dados[0]\r\ndescricoes = dados[1]\r\nunidades = dados[2]\r\nquantidades = dados[3]\r\n\r\n# linhas .01/.02 que não foram marcadas no painel (IN[2])\r\nocultar = IN[2] if len(IN) > 2 and IN[2] is not None else []\r\n\r\ntabela = []\r\n\r\ntabela.append([\r\n    \"ITEM\",\r\n    \"DESCRIÇÃO\",\r\n    \"UNID.\",\r\n    \"QUANTIDADE\"\r\n])\r\n\r\nfor i in range(len(codigos)):\r\n    if codigos[i] in ocultar:\r\n        continue\r\n    tabela.append([\r\n        codigos[i],\r\n        descricoes[i],\r\n        unidades[i],\r\n        quantidades[i]\r\n    ])\r\n\r\n# linhas de alinhamentos e grupos de pontos, depois das superfícies\r\nextras = IN[1] if len(IN) > 1 and IN[1] is not None else []\r\nfor linha in extras:\r\n    tabela.append([linha[0], linha[1], linha[2], linha[3]])\r\n\r\n# ordena as linhas pelo ITEM (ordem natural: F03, F04, F05 ... F09.01, F09.02, F10)\r\nimport re\r\n\r\ndef chave_item(linha):\r\n    return [int(p) if p.isdigit() else p.lower() for p in re.split(r'(\\d+)', str(linha[0]))]\r\n\r\ntabela = [tabela[0]] + sorted(tabela[1:], key=chave_item)\r\n\r\nOUT = tabela",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "fa3892d9d5604959b90cbba0767fa306",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "177dead4a46044a899f248d7ceda389e",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6a1382adbd9140218a2984fa7979a3b5",
+          "Name": "IN[1]",
+          "Description": "Linhas de alinhamentos e grupos de pontos",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "417b3e6858694c96ac86ded57af9967e",
+          "Name": "IN[2]",
+          "Description": "Linhas divididas não marcadas",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "af62550d7ae540be809a30147c6f6f84",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "ce4fb9a1c512490388e6c90ea6810c84",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "d908e71174cd42c785dabd475cf48ff7",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "57776c8431fb4f4ea864f25fbd986e86",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "aa1ac93901f04841a7b4e4de7fdbc296",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "4670bdf08424417db4d15acbb933cda2",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8a09f4e4762541798755dc01d9d52841",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "2a71871bd8574d5399e4f0c16be03400",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "a753482109354aa5af0b1ab965946088",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "838a9ee84b814d219b2d6b865d397162",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "import clr\r\nimport os\r\nimport re\r\n\r\nclr.AddReference('System.Windows.Forms')\r\nclr.AddReference('System.Drawing')\r\nfrom System.Windows.Forms import (Form, Label, TextBox, Button, CheckedListBox, ListView, ListViewItem, View,\r\n    FolderBrowserDialog, DialogResult, FormStartPosition, AnchorStyles, FormBorderStyle)\r\nfrom System.Drawing import Point, Size, Font, FontStyle\r\nfrom System.Threading import Thread, ThreadStart, ApartmentState\r\nfrom System.Windows.Forms import Panel, CheckBox, FlatStyle, Cursors, BorderStyle, DockStyle\r\nfrom System.Drawing import Color, Pen, SolidBrush, RectangleF, StringFormat, StringAlignment, StringTrimming, StringFormatFlags, ContentAlignment\r\nfrom System.Drawing import Image, PointF\r\nfrom System.IO import MemoryStream\r\nfrom System import Convert\r\nfrom System.Drawing.Drawing2D import GraphicsPath, SmoothingMode, LineJoin, LineCap\r\nfrom System.Drawing.Text import TextRenderingHint\r\n\r\nsurfaces = IN[0]\r\nif surfaces is None:\r\n    surfaces = []\r\nif isinstance(surfaces, list) and len(surfaces) == 1 and isinstance(surfaces[0], list):\r\n    surfaces = surfaces[0]\r\n\r\n\r\n\r\ndef eh_volume(obj):\r\n    try:\r\n        interno = obj.InternalDBObject.GetType().Name\r\n    except:\r\n        interno = \"\"\r\n    return \"Volume\" in obj.GetType().Name or \"Volume\" in interno\r\n\r\n\r\ndef partes_descricao(obj):\r\n    texto = obj.InternalDBObject.Description or \"\"\r\n    return [p.strip() for p in texto.split(\";\") if p.strip()]\r\n\r\n\r\ndef dividir(obj):\r\n    # só divide TIN Volume Surface com duas descrições separadas por \";\"\r\n    return eh_volume(obj) and len(partes_descricao(obj)) >= 2\r\n\r\nnames = []\r\ndescricoes = {}\r\nobjs_por_nome = {}\r\nfor s in surfaces:\r\n    try:\r\n        name = str(s.InternalDBObject.Name)\r\n    except:\r\n        try: name = str(s.Name)\r\n        except: continue\r\n    if name not in names:\r\n        names.append(name)\r\n        objs_por_nome[name] = s\r\n        try:\r\n            descricoes[('SUPERFICIE', name)] = ' '.join(str(s.InternalDBObject.Description or '').split())\r\n        except:\r\n            descricoes[('SUPERFICIE', name)] = ''\r\n\r\n\r\n# ordem alfabética e numérica: Volume2 vem antes de Volume10; símbolos no início ({, [, _) são ignorados\r\ndef chave_ordem(nome):\r\n    base = nome.lstrip('{}[]()<>_-. ')\r\n    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\\d+)', base)]\r\n\r\nnames = sorted(names, key=chave_ordem)\r\n\r\n\r\n# ---- filtro por pasta QTO (superfícies e alinhamentos): só entram na lista os objetos\r\n# que estão dentro de uma pasta chamada \"QTO\" no Prospector do Civil 3D.\r\n# Grupos de pontos não são filtrados.\r\nfor _nome in ('AcDbMgd', 'AcCoreMgd', 'AecBaseMgd', 'AeccDbMgd'):\r\n    try:\r\n        clr.AddReference(_nome)\r\n    except:\r\n        pass\r\n\r\nfrom Autodesk.AutoCAD.DatabaseServices import HostApplicationServices, OpenMode\r\nfrom Autodesk.Civil.ApplicationServices import CivilApplication\r\n\r\nPASTA_FILTRO = 'QTO'\r\n\r\n\r\ndef _nulo(oid):\r\n    try:\r\n        return bool(oid.IsNull)\r\n    except:\r\n        return str(oid) in ('', '(0)')\r\n\r\n\r\ndef _ler(obj, nome):\r\n    try:\r\n        return getattr(obj, nome)\r\n    except:\r\n        pass\r\n    t = obj.GetType()\r\n    while t is not None:\r\n        for p in t.GetProperties():\r\n            if str(p.Name) == nome and p.CanRead:\r\n                return p.GetValue(obj, None)\r\n        t = t.BaseType\r\n    raise Exception('propriedade %s ilegível' % nome)\r\n\r\n\r\ndef _em_pasta_qto(tr, fid):\r\n    # sobe pela hierarquia de pastas; True se alguma delas se chama QTO (subpastas incluídas)\r\n    visto = set()\r\n    atual = fid\r\n    while atual is not None and not _nulo(atual) and str(atual) not in visto and len(visto) < 20:\r\n        visto.add(str(atual))\r\n        o = tr.GetObject(atual, OpenMode.ForRead)\r\n        if not str(o.GetType().FullName).endswith('.Folder'):\r\n            break\r\n        try:\r\n            if str(_ler(o, 'Name')).strip().upper() == PASTA_FILTRO:\r\n                return True\r\n        except:\r\n            pass  # pasta sem nome (raiz da coleção)\r\n        atual = _ler(o, 'OwnerId')\r\n    return False\r\n\r\n\r\nqto_superficies = set()\r\nqto_alinhamentos = set()\r\ntry:\r\n    _db = HostApplicationServices.WorkingDatabase\r\n    _civdoc = CivilApplication.ActiveDocument\r\n    _tr = _db.TransactionManager.StartTransaction()\r\n    try:\r\n        for _oid in _civdoc.GetSurfaceIds():\r\n            _o = _tr.GetObject(_oid, OpenMode.ForRead)\r\n            if _em_pasta_qto(_tr, _ler(_o, 'FolderId')):\r\n                qto_superficies.add(str(_o.Name))\r\n\r\n        _ids = []\r\n        _vistos = set()\r\n        try:\r\n            for _oid in _civdoc.GetAlignmentIds():\r\n                if str(_oid.Handle) not in _vistos:\r\n                    _vistos.add(str(_oid.Handle))\r\n                    _ids.append(_oid)\r\n        except:\r\n            pass\r\n        try:\r\n            for _sid in _civdoc.GetSiteIds():\r\n                _site = _tr.GetObject(_sid, OpenMode.ForRead)\r\n                for _oid in _site.GetAlignmentIds():\r\n                    if str(_oid.Handle) not in _vistos:\r\n                        _vistos.add(str(_oid.Handle))\r\n                        _ids.append(_oid)\r\n        except:\r\n            pass\r\n        for _oid in _ids:\r\n            _o = _tr.GetObject(_oid, OpenMode.ForRead)\r\n            if _em_pasta_qto(_tr, _ler(_o, 'FolderId')):\r\n                qto_alinhamentos.add(str(_o.Name))\r\n        _tr.Commit()\r\n    finally:\r\n        _tr.Dispose()\r\nexcept Exception as _e:\r\n    raise Exception('Não foi possível ler as pastas do desenho (filtro QTO): %s' % _e)\r\n\r\nnames = [n for n in names if n in qto_superficies]\r\n\r\n# alinhamentos e grupos de pontos entram na mesma lista (IN[1] = saída do loader)\r\nextras = IN[1] if len(IN) > 1 and IN[1] is not None else [[], []]\r\nitens = []\r\nbase_de = {}   # código mostrado -> (nome da superfície, é linha dividida?)\r\nfor n in names:\r\n    try:\r\n        partes = partes_descricao(objs_por_nome[n]) if dividir(objs_por_nome[n]) else None\r\n    except:\r\n        partes = None\r\n    if partes:\r\n        for k, suf in ((0, '.01'), (1, '.02')):\r\n            cod = n + suf\r\n            itens.append(('SUPERFICIE', cod))\r\n            descricoes[('SUPERFICIE', cod)] = ' '.join(partes[k].split())\r\n            base_de[cod] = (n, True)\r\n    else:\r\n        itens.append(('SUPERFICIE', n))\r\n        base_de[n] = (n, False)\r\nfor e in extras[0]:\r\n    if str(e[0]) in qto_alinhamentos:\r\n        itens.append(('ALINHAMENTO', str(e[0])))\r\n        descricoes[('ALINHAMENTO', str(e[0]))] = ' '.join(str(e[1] or '').split())\r\nfor e in extras[1]:\r\n    itens.append(('PONTOS', str(e[0])))\r\n    descricoes[('PONTOS', str(e[0]))] = ' '.join(str(e[1] or '').split())\r\n# ordem: tipo e depois nome (alfabética/numérica)\r\nitens = sorted(itens, key=lambda it: (chave_ordem(it[1]), it[0]))\r\n\r\nsaida = {}\r\n\r\ndef abrir_classico():\r\n    form = Form()\r\n    form.Text = ''\r\n    form.Size = Size(540, 650)\r\n    form.MinimumSize = Size(540, 520)\r\n    form.StartPosition = FormStartPosition.CenterScreen\r\n    form.Font = Font('Segoe UI', 9)\r\n    form.FormBorderStyle = FormBorderStyle.FixedDialog\r\n    form.MaximizeBox = False\r\n\r\n    header = Label()\r\n    header.Text = 'QUANTITATIVOS'\r\n    header.Font = Font('Segoe UI', 13, FontStyle.Bold)\r\n    header.Location = Point(20, 14)\r\n    header.Size = Size(460, 28)\r\n    form.Controls.Add(header)\r\n\r\n    lab_name = Label(); lab_name.Text = 'Nome do arquivo:'; lab_name.Location = Point(20, 57); lab_name.Size = Size(120, 22)\r\n    form.Controls.Add(lab_name)\r\n    name_box = TextBox(); name_box.Text = 'Quantitativos'; name_box.Location = Point(145, 54); name_box.Size = Size(350, 24)\r\n    form.Controls.Add(name_box)\r\n\r\n    lab_folder = Label(); lab_folder.Text = 'Salvar na pasta:'; lab_folder.Location = Point(20, 91); lab_folder.Size = Size(120, 22)\r\n    form.Controls.Add(lab_folder)\r\n    folder_box = TextBox(); folder_box.Text = ''; folder_box.Location = Point(145, 88); folder_box.Size = Size(300, 24); folder_box.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right\r\n    form.Controls.Add(folder_box)\r\n    browse = Button(); browse.Text = '...'; browse.Location = Point(452, 86); browse.Size = Size(42, 27); browse.Anchor = AnchorStyles.Top | AnchorStyles.Right\r\n    form.Controls.Add(browse)\r\n    def browse_folder(sender, args):\r\n        dlg = FolderBrowserDialog()\r\n        dlg.Description = 'Selecione a pasta para salvar o quantitativo'\r\n        if os.path.isdir(folder_box.Text): dlg.SelectedPath = folder_box.Text\r\n        if dlg.ShowDialog() == DialogResult.OK: folder_box.Text = dlg.SelectedPath\r\n    browse.Click += browse_folder\r\n\r\n    lab_surfaces = Label(); lab_surfaces.Text = 'Marque os itens do quantitativo abaixo:'; lab_surfaces.Location = Point(20, 126); lab_surfaces.Size = Size(470, 22)\r\n    form.Controls.Add(lab_surfaces)\r\n    listbox = ListView(); listbox.Location = Point(20, 151); listbox.Size = Size(474, 390); listbox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right\r\n    listbox.View = View.Details\r\n    listbox.CheckBoxes = True\r\n    listbox.FullRowSelect = True\r\n    listbox.HideSelection = False\r\n    listbox.Columns.Add('Item', 130)\r\n    listbox.Columns.Add('Descrição', 320)\r\n    linhas = []\r\n    for tipo, nome in itens:\r\n        li = ListViewItem(nome)\r\n        li.SubItems.Add(descricoes.get((tipo, nome), ''))\r\n        listbox.Items.Add(li)\r\n        linhas.append(li)\r\n    form.Controls.Add(listbox)\r\n\r\n    select_all = Button(); select_all.Text = 'Marcar todas'; select_all.Location = Point(20, 552); select_all.Size = Size(100, 28); select_all.Anchor = AnchorStyles.Bottom | AnchorStyles.Left\r\n    form.Controls.Add(select_all)\r\n    select_none = Button(); select_none.Text = 'Desmarcar'; select_none.Location = Point(126, 552); select_none.Size = Size(100, 28); select_none.Anchor = AnchorStyles.Bottom | AnchorStyles.Left\r\n    form.Controls.Add(select_none)\r\n    def mark_all(sender, args):\r\n        for li in linhas: li.Checked = True\r\n    def mark_none(sender, args):\r\n        for li in linhas: li.Checked = False\r\n    select_all.Click += mark_all\r\n    select_none.Click += mark_none\r\n\r\n    create = Button(); create.Text = 'CRIAR'; create.Font = Font('Segoe UI', 10, FontStyle.Bold); create.Location = Point(374, 552); create.Size = Size(120, 34); create.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; create.DialogResult = DialogResult.OK\r\n    form.Controls.Add(create)\r\n    cancel = Button(); cancel.Text = 'Cancelar'; cancel.Location = Point(275, 552); cancel.Size = Size(90, 34); cancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; cancel.DialogResult = DialogResult.Cancel\r\n    form.Controls.Add(cancel)\r\n    form.AcceptButton = create\r\n    form.CancelButton = cancel\r\n\r\n    form.TopMost = True\r\n    result = form.ShowDialog()\r\n    if result == DialogResult.OK:\r\n        # lê o estado das caixas pela lista Python (o CPython3 do Dynamo 3 não indexa coleções .NET)\r\n        marcados = [itens[k] for k in range(len(linhas)) if linhas[k].Checked]\r\n        marc_sup = [n for t, n in marcados if t == 'SUPERFICIE']\r\n        bases = []\r\n        for cod in marc_sup:\r\n            if base_de[cod][0] not in bases:\r\n                bases.append(base_de[cod][0])\r\n        saida['nomes'] = bases\r\n        marc_set = set(marc_sup)\r\n        saida['ocultar'] = [cod for (t, cod) in itens if t == 'SUPERFICIE' and base_de[cod][1] and cod not in marc_set]\r\n        saida['alinhamentos'] = [n for t, n in marcados if t == 'ALINHAMENTO']\r\n        saida['pontos'] = [n for t, n in marcados if t == 'PONTOS']\r\n        saida['total'] = len(marcados)\r\n        saida['pasta'] = str(folder_box.Text).strip()\r\n        saida['arquivo'] = str(name_box.Text).strip()\r\n    form.Dispose()\r\n\r\n# =====================================================================================\r\n# Novo visual da janela (layout NovoLayout.html). Só aparência: a lógica é a mesma.\r\n# =====================================================================================\r\ndef coletar(linhas, folder_box, name_box):\r\n    # lê o estado das caixas pela lista Python (o CPython3 do Dynamo 3 não indexa coleções .NET)\r\n    marcados = [itens[k] for k in range(len(linhas)) if linhas[k].Checked]\r\n    marc_sup = [n for t, n in marcados if t == 'SUPERFICIE']\r\n    bases = []\r\n    for cod in marc_sup:\r\n        if base_de[cod][0] not in bases:\r\n            bases.append(base_de[cod][0])\r\n    saida['nomes'] = bases\r\n    marc_set = set(marc_sup)\r\n    saida['ocultar'] = [cod for (t, cod) in itens if t == 'SUPERFICIE' and base_de[cod][1] and cod not in marc_set]\r\n    saida['alinhamentos'] = [n for t, n in marcados if t == 'ALINHAMENTO']\r\n    saida['pontos'] = [n for t, n in marcados if t == 'PONTOS']\r\n    saida['total'] = len(marcados)\r\n    saida['pasta'] = str(folder_box.Text).strip()\r\n    saida['arquivo'] = str(name_box.Text).strip()\r\n\r\n\r\nCOR_AZUL = Color.FromArgb(27, 110, 184)\r\nCOR_AZUL_HOVER = Color.FromArgb(21, 90, 160)\r\nCOR_ESCURO = Color.FromArgb(27, 44, 78)\r\nCOR_CINZA_TXT = Color.FromArgb(75, 85, 99)\r\nCOR_CINZA_CLARO = Color.FromArgb(107, 114, 128)\r\nCOR_LINHA = Color.FromArgb(229, 231, 235)\r\nCOR_BORDA = Color.FromArgb(209, 213, 219)\r\nCOR_FUNDO_SUAVE = Color.FromArgb(249, 250, 251)\r\nCOR_TEXTO = Color.FromArgb(55, 65, 81)\r\nBRANCO = Color.FromArgb(255, 255, 255)\r\n\r\n_cache = {}\r\n\r\n\r\ndef _pincel(cor):\r\n    chave = ('b', cor.ToArgb())\r\n    if chave not in _cache:\r\n        _cache[chave] = SolidBrush(cor)\r\n    return _cache[chave]\r\n\r\n\r\ndef _caneta(cor, largura):\r\n    chave = ('p', cor.ToArgb(), largura)\r\n    if chave not in _cache:\r\n        p = Pen(cor, largura)\r\n        p.LineJoin = LineJoin.Round\r\n        _cache[chave] = p\r\n    return _cache[chave]\r\n\r\n\r\ndef _fonte(nome, tam, estilo=None):\r\n    chave = ('f', nome, tam, str(estilo))\r\n    if chave not in _cache:\r\n        _cache[chave] = Font(nome, tam) if estilo is None else Font(nome, tam, estilo)\r\n    return _cache[chave]\r\n\r\n\r\ndef _suave(gr):\r\n    gr.SmoothingMode = SmoothingMode.AntiAlias\r\n    gr.TextRenderingHint = TextRenderingHint.ClearTypeGridFit\r\n\r\n\r\ndef _rr(x, y, w, h, r):\r\n    p = GraphicsPath()\r\n    d = float(r * 2)\r\n    x, y, w, h = float(x), float(y), float(w), float(h)\r\n    p.AddArc(x, y, d, d, 180.0, 90.0)\r\n    p.AddArc(x + w - d, y, d, d, 270.0, 90.0)\r\n    p.AddArc(x + w - d, y + h - d, d, d, 0.0, 90.0)\r\n    p.AddArc(x, y + h - d, d, d, 90.0, 90.0)\r\n    p.CloseFigure()\r\n    return p\r\n\r\n\r\ndef _texto(gr, texto, fonte, cor, x, y, w, h, alinha=0, quebra=False):\r\n    sf = StringFormat()\r\n    sf.Alignment = StringAlignment.Center if alinha == 1 else StringAlignment.Near\r\n    sf.LineAlignment = StringAlignment.Center\r\n    sf.Trimming = StringTrimming.EllipsisCharacter\r\n    if not quebra:\r\n        sf.FormatFlags = StringFormatFlags.NoWrap\r\n    gr.DrawString(texto, fonte, _pincel(cor), RectangleF(float(x), float(y), float(w), float(h)), sf)\r\n\r\n\r\ndef _caixa(gr, w, h, fundo, borda, raio):\r\n    caminho = _rr(0.5, 0.5, w - 1.5, h - 1.5, raio)\r\n    gr.FillPath(_pincel(fundo), caminho)\r\n    if borda is not None:\r\n        gr.DrawPath(_caneta(borda, 1.0), caminho)\r\n\r\n\r\ndef _pintar_icone_doc(gr, w, h):\r\n    gr.Clear(BRANCO)\r\n    _suave(gr)\r\n    s = min(w, h) / 24.0\r\n    gr.ScaleTransform(s, s)\r\n    pen = _caneta(COR_ESCURO, 1.8)\r\n    pen.StartCap = LineCap.Round\r\n    pen.EndCap = LineCap.Round\r\n    p = GraphicsPath()\r\n    p.AddLine(14.0, 2.0, 6.0, 2.0)\r\n    p.AddArc(4.0, 2.0, 4.0, 4.0, 270.0, -90.0)\r\n    p.AddLine(4.0, 4.0, 4.0, 20.0)\r\n    p.AddArc(4.0, 18.0, 4.0, 4.0, 180.0, -90.0)\r\n    p.AddLine(6.0, 22.0, 18.0, 22.0)\r\n    p.AddArc(16.0, 18.0, 4.0, 4.0, 90.0, -90.0)\r\n    p.AddLine(20.0, 20.0, 20.0, 8.0)\r\n    p.AddLine(20.0, 8.0, 14.0, 2.0)\r\n    p.CloseFigure()\r\n    gr.DrawPath(pen, p)\r\n    gr.DrawLine(pen, 14.0, 2.0, 14.0, 8.0)\r\n    gr.DrawLine(pen, 14.0, 8.0, 20.0, 8.0)\r\n    gr.DrawLine(pen, 16.0, 13.0, 8.0, 13.0)\r\n    gr.DrawLine(pen, 16.0, 17.0, 8.0, 17.0)\r\n    gr.DrawLine(pen, 10.0, 9.0, 8.0, 9.0)\r\n\r\n\r\ndef _pintar_botao(gr, w, h, estilo, texto, hover):\r\n    gr.Clear(BRANCO)\r\n    _suave(gr)\r\n    if estilo == 'primario':\r\n        fundo = COR_AZUL_HOVER if hover else COR_AZUL\r\n        gr.FillPath(_pincel(fundo), _rr(0.5, 0.5, w - 1.5, h - 1.5, 8))\r\n        fonte = _fonte('Segoe UI Semibold', 10)\r\n        tw = gr.MeasureString(texto, fonte).Width\r\n        total = 10.0 + 8.0 + tw\r\n        x0 = (w - total) / 2.0\r\n        cy = h / 2.0\r\n        pen = _caneta(BRANCO, 2.0)\r\n        gr.DrawLine(pen, float(x0 + 5), float(cy - 4.5), float(x0 + 5), float(cy + 4.5))\r\n        gr.DrawLine(pen, float(x0 + 0.5), float(cy), float(x0 + 9.5), float(cy))\r\n        _texto(gr, texto, fonte, BRANCO, x0 + 18, 0, tw + 6, h)\r\n    else:\r\n        fundo = Color.FromArgb(243, 244, 246) if hover else (COR_FUNDO_SUAVE if estilo == 'mais' else BRANCO)\r\n        _caixa(gr, w, h, fundo, COR_BORDA, 8)\r\n        if estilo == 'mais':\r\n            _texto(gr, texto, _fonte('Segoe UI Semibold', 10), COR_CINZA_TXT, 0, 0, w, h - 3, 1)\r\n        else:\r\n            _texto(gr, texto, _fonte('Segoe UI Semibold', 9.5), COR_CINZA_TXT, 0, 0, w, h, 1)\r\n\r\n\r\ndef _pintar_distintivo(gr, w, h, texto):\r\n    gr.Clear(BRANCO)\r\n    _suave(gr)\r\n    gr.FillPath(_pincel(Color.FromArgb(226, 237, 252)), _rr(0.0, 0.0, w - 1.0, h - 1.0, h / 2.0))\r\n    _texto(gr, texto, _fonte('Segoe UI Semibold', 8.5), COR_AZUL, 0, 0, w, h, 1)\r\n\r\n\r\n# miniatura do Prospector (árvore Surfaces > QTO), embutida em base64 para o .dyn funcionar sozinho\r\nMINIATURA_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAIUAAAAqCAIAAAAS8g9QAAAHYklEQVR4AexaT0hcRxh/L9mUpE0ggdiShEBSdy3dbsglDcna0kBNyG4u6SFSaMGedlsLagkWCx485CAJbVdvuydNaQ8mBC9xxf7BprgIXrRdlbqSSolQooVGq6Y05uU3M2+f7+2bt7tvxhWzOsyOM7/5vtmZ7zffvPF9u0PbTpvJAjsUidTQ0CChva3KsYAUH52dnZwhtyEJC0jxIeYf4+Pj0WgUpcS0y1ZVig8B/wAN0Dpz5gxK1MvWrqILk+LDrX+AANDQ0tKC2aJEHQjq29mwgBQfMKgxUMEKTA950FBRUQFhlKgDAY7mdmYWcM3H9z/8CCPaM3A2IreE0aECAkCDIYA6EODoNUDHSjKq6imadBSydjCV6o5pK7yZW675mJwY/6S+3p6BO60T5obRYXoQkCMDBDh6IZPTZWlOd1SHlT72j0LGP1UUIcloOBGBzlCj1zLWpm645sPtamBomBtGh+m5usDRCxlIcgUImJlIBf0+UlMUb2NjiNUKloZOQcnNIlBqPhQYGrepwcHBW6aE1Ztat9ALGUgC5+fQ5Uiqqc5y8OAwMk4io04q0Wg1PdjCCSXV5FOZEDooqKprpx2czorlArlt/tzWFRXhY3Hh0Xsf3zZnIGxW7MbFSoagvGJKFy9eBHLkyJGjR4+a4CvLy8tnz55Fl0MOxbVMbY8P9luzJ180lfZ304OtL6IEYxmNHVfQ18HENUorbO3rqc1QUIsTh0tGDaBPIULJG00BnHdEhArwv299URE+MIOb18+bMxCW2R5nJUPM5eLiYn9/Pyg5ffr0PE2sd2lpaXJy8ty5c6zpUHobhzQtE0uHTVucIxqsvcR7XugOAqehOtN3e1KRVvOTZXoqTf0JlKvhRGoio/j8wUS4mrJHdTaiEOFjeXnFngtO1iBj3759Ho8nEAiMjY0xrdHR0cOHDx87dow185Xexu5YMNGbzCdj74Mz6NeBTCxo7zYQ8vgn7oAPPIJugG6lDgwVckpjBNmKCB8C32kmg6kz68/MzKA5MjLi9/tRcczJjuw2JRubPqaxe8kmJirJ3gT54/wxrgNEm4p5L9UG9ZOLtnFNqAooVoR2gBRwmJ7aoDuzaz5e979xh5eA0/lzCjsZTOjkyZPpdHp2dnZubq6mpoaB/DJUNUGeHdipPpzp9JHgbWyNJMJAVLVXifDVsmioOabg0a6qdRMB3T9g574AxTAE3f6heEaXAkLORP2IU/GVlpMtO2op/rrm43zNu3hc2zNwp/mxZwaOqRyBgzQNDAxUVlbu3bs3p9fazD6P2UnC+gwsHo+vPbYpWUQA3UYd1oempg3F40MGCAEKaux5ruAmjSfUGmTrJ6OW+OOaD/N8wIq56VQfHh5ua2u7yku49cJFTp065aS71XApPpzuUWYjYu8WzMGgfoiYFbdmXYqPIv1ja1pWbNVSfBTjH2LTKlqr3ASl+BD2D2HFcjO/bT1SfAj7h7Cibf7lBkjxIbzNhRXLzfy29UjxIbzNi1GM2lK+F/K2hT2ngBQfwtu8SMUvTalwjOQ5ZcA6bSk+itnm1q/TWwKKRtjK5jZRfdCy+CPFR5HbnBkKAXbQYM/AmYC9zPmPvr29HV5i8hlStWvZEbzeJa+k2Ie+q8q+mmIQKfX36qYOHbEPV0pEig8Yt/i5IcD+KS8BdxqE2Nv6gZc4CTvhIAMvBPW4kqb1KSR+kn01pces8M6KvNUCGeE0QlhoItKC8NfGUyLFhyv/MNvrxIXPzc0S1qc76vBCOPvCEF9E3uKmSfQPdWue7riWiPQRXihOIi1K0w2XkRaqKlFI8eHKPzDJp5rGck4dTbG8c+dOHGL5dBH5iFwOWSS8VYFUz11bPIOERqyiJEayYYEPfYpSfAj4B4u6v3r8TVbRZ6EobChWGmD+CoKMzff+8998/O1vK06SJAhr60Mky4ZRgMa5aM0osiEvAyhxRYoPt/6xuPCIRd3v/zHCKkDYAtlQrGRIwXL37t23J1dOvLzrgxN7un5d4srDF7g4H+QYn0MRX3edUCk+XG1nTNiIuufU0XSbVVX95/FTaE3OP3nnm7kvflpAnZPhC7nRdhxMCuc3D+R0sopCMBWo4v04gvNF6wRJ8eFqO5snPND9mbnptg4ydu156cJ381D8f1X7/e8n7/v3oM7JLKq7dk9ity1u+JWJ0uswGSgZ9TUpsWbrs4d0lPQjxYcr/0CAnRd3vwPcaYVXeam1tRVkvNX18M+F1eMHPPfrX/mr6dDXF/Y7DYKrrf7LLdCIWHgq6GhkiJLrMJFTVfKDFOOypWxUkuLDlX8gwA7+7Bk4d7FOUcXrX8WClIzK/Z6huooXXyi8hGz0XCNJJ4e5DBiw2hwAESKfeIg7r9KChReT5/th3Dy9ebqEFTHm210PHyyseg94fvmoQmT2OjlWGjDu5sgiKzJm7so/DC1UhBWhO/vv6msHPffqhMiA/ubOUnwIb3NhRRjzQcOhnz8sTzKwOik+hLe5sCJmXF45dzVSfAhvc2HF3OmXXfsZAAAA//+/WeJtAAAABklEQVQDAHzE3KWKHJeiAAAAAElFTkSuQmCC'\r\n_miniatura = {'img': None, 'fluxo': None}\r\ntry:\r\n    _miniatura['fluxo'] = MemoryStream(Convert.FromBase64String(MINIATURA_B64))\r\n    _miniatura['img'] = Image.FromStream(_miniatura['fluxo'])\r\nexcept:\r\n    _miniatura['img'] = None\r\n\r\n\r\ndef _pintar_info(gr, w, h, trechos):\r\n    # trechos: lista de (texto, negrito)\r\n    gr.Clear(BRANCO)\r\n    _suave(gr)\r\n    _caixa(gr, w, h, Color.FromArgb(235, 244, 251), Color.FromArgb(210, 229, 247), 8)\r\n    cx, cy = 22.0, h / 2.0\r\n    gr.DrawEllipse(_caneta(COR_AZUL, 1.4), cx - 8.0, cy - 8.0, 16.0, 16.0)\r\n    gr.FillEllipse(_pincel(COR_AZUL), cx - 1.0, cy - 4.5, 2.0, 2.0)\r\n    gr.DrawLine(_caneta(COR_AZUL, 1.6), cx, cy - 1.0, cx, cy + 4.5)\r\n\r\n    x_ini = 44.0\r\n    x_fim = w - 14.0\r\n    img = _miniatura['img']\r\n    if img is not None:\r\n        try:\r\n            iw, ih = int(img.Width), int(img.Height)\r\n            bw, bh = iw + 4, ih + 4\r\n            bx = w - 14.0 - bw\r\n            by = (h - bh) / 2.0\r\n            gr.FillPath(_pincel(BRANCO), _rr(bx, by, bw - 1, bh - 1, 4))\r\n            gr.DrawImage(img, int(bx + 2), int(by + 2), iw, ih)\r\n            gr.DrawPath(_caneta(Color.FromArgb(66, 142, 214), 1.0), _rr(bx, by, bw - 1, bh - 1, 4))\r\n            x_fim = bx - 16.0\r\n        except:\r\n            pass\r\n\r\n    fonte_reg = _fonte('Segoe UI', 8.5)\r\n    fonte_neg = _fonte('Segoe UI', 8.5, FontStyle.Bold)\r\n    cor = Color.FromArgb(71, 85, 105)\r\n    try:\r\n        sf = StringFormat.GenericTypographic\r\n        larg_util = x_fim - x_ini\r\n\r\n        def medir(t, f):\r\n            return gr.MeasureString(t, f, 10000, sf).Width\r\n\r\n        esp = medir('a a', fonte_reg) - medir('aa', fonte_reg)\r\n\r\n        # palavras (um trecho em negrito pode estar colado à pontuação seguinte)\r\n        palavras = [[]]\r\n        for texto, neg in trechos:\r\n            partes = texto.split(' ')\r\n            for i, p in enumerate(partes):\r\n                if i > 0:\r\n                    palavras.append([])\r\n                if p:\r\n                    palavras[-1].append((p, neg))\r\n        palavras = [p for p in palavras if p]\r\n\r\n        linhas = []\r\n        atual = []\r\n        larg_atual = 0.0\r\n        for pal in palavras:\r\n            lp = sum(medir(t, fonte_neg if n else fonte_reg) for t, n in pal)\r\n            if atual and larg_atual + esp + lp > larg_util:\r\n                linhas.append(atual)\r\n                atual = []\r\n                larg_atual = 0.0\r\n            if atual:\r\n                larg_atual += esp\r\n            atual.append(pal)\r\n            larg_atual += lp\r\n        if atual:\r\n            linhas.append(atual)\r\n\r\n        alt_linha = round(fonte_reg.Height * 1.2)\r\n        y = (h - alt_linha * len(linhas)) / 2.0\r\n        for linha in linhas:\r\n            x = x_ini\r\n            for k, pal in enumerate(linha):\r\n                if k > 0:\r\n                    x += esp\r\n                for t, n in pal:\r\n                    f = fonte_neg if n else fonte_reg\r\n                    gr.DrawString(t, f, _pincel(cor), PointF(float(x), float(y)), sf)\r\n                    x += medir(t, f)\r\n            y += alt_linha\r\n    except:\r\n        simples = ''.join(t for t, n in trechos)\r\n        _texto(gr, simples, fonte_reg, cor, x_ini, 4, x_fim - x_ini, h - 8, 0, True)\r\n\r\n\r\ndef _pintar_campo(gr, w, h):\r\n    gr.Clear(BRANCO)\r\n    _suave(gr)\r\n    _caixa(gr, w, h, BRANCO, COR_BORDA, 8)\r\n\r\n\r\ndef _pintar_tabela(gr, w, h):\r\n    gr.Clear(BRANCO)\r\n    _suave(gr)\r\n    _caixa(gr, w, h, BRANCO, COR_LINHA, 6)\r\n\r\n\r\ndef _pintar_cab_tabela(gr, w, h):\r\n    gr.Clear(COR_FUNDO_SUAVE)\r\n    gr.DrawLine(_caneta(COR_LINHA, 1.0), 0, h - 1, w, h - 1)\r\n    fonte = _fonte('Segoe UI', 8, FontStyle.Bold)\r\n    _texto(gr, 'ITEM', fonte, COR_CINZA_CLARO, 48, 0, 64, h)\r\n    _texto(gr, 'DESCRIÇÃO', fonte, COR_CINZA_CLARO, 112, 0, w - 120, h)\r\n\r\n\r\ndef _pintar_rodape_tabela(gr, w, h):\r\n    gr.Clear(COR_FUNDO_SUAVE)\r\n    gr.DrawLine(_caneta(COR_LINHA, 1.0), 0, 0, w, 0)\r\n\r\n\r\ndef _pintar_icone_acao(gr, w, h, tipo):\r\n    gr.Clear(COR_FUNDO_SUAVE)\r\n    _suave(gr)\r\n    pen = _caneta(COR_AZUL, 1.4)\r\n    gr.DrawPath(pen, _rr(1.0, 1.0, w - 3.0, h - 3.0, 3))\r\n    if tipo == 'todos':\r\n        gr.DrawLine(pen, 4, 8, 7, 11)\r\n        gr.DrawLine(pen, 7, 11, 12, 5)\r\n    else:\r\n        gr.DrawLine(pen, 5, 5, w - 6, h - 6)\r\n        gr.DrawLine(pen, w - 6, 5, 5, h - 6)\r\n\r\n\r\ndef _pintar_linha(gr, w, h):\r\n    gr.Clear(Color.FromArgb(209, 213, 219))\r\n\r\n\r\ndef _protegido(fn):\r\n    # um erro de desenho nunca pode derrubar o Civil 3D: engole a exceção\r\n    def inner(s, e):\r\n        try:\r\n            fn(s, e)\r\n        except:\r\n            pass\r\n    return inner\r\n\r\n\r\ndef _ligar_paint(ctrl, desenhar):\r\n    ctrl.Paint += _protegido(lambda s, e: desenhar(e.Graphics, s.Width, s.Height))\r\n\r\n\r\nestado_janela = {'mostrando': False}\r\n\r\n\r\ndef abrir_novo():\r\n    LARG = 760\r\n    MARGEM = 32\r\n    LARG_UTIL = LARG - 2 * MARGEM\r\n    ALTURA_LINHA = 34\r\n    ALTURA_LISTA = 256\r\n\r\n    form = Form()\r\n    form.Text = ''\r\n    form.StartPosition = FormStartPosition.CenterScreen\r\n    form.Font = Font('Segoe UI', 9)\r\n    form.FormBorderStyle = FormBorderStyle.FixedDialog\r\n    form.MaximizeBox = False\r\n    form.BackColor = BRANCO\r\n\r\n    def novo_painel(pai, x, y, w, h, cor=BRANCO):\r\n        p = Panel()\r\n        p.Location = Point(x, y)\r\n        p.Size = Size(w, h)\r\n        p.BackColor = cor\r\n        pai.Controls.Add(p)\r\n        return p\r\n\r\n    def novo_rotulo(pai, texto, x, y, fonte, cor, w=None, h=None):\r\n        r = Label()\r\n        r.Text = texto\r\n        r.Font = fonte\r\n        r.ForeColor = cor\r\n        r.BackColor = BRANCO\r\n        if w is None:\r\n            r.AutoSize = True\r\n        else:\r\n            r.AutoSize = False\r\n            r.Size = Size(w, h)\r\n            r.TextAlign = ContentAlignment.MiddleLeft\r\n        r.Location = Point(x, y)\r\n        pai.Controls.Add(r)\r\n        return r\r\n\r\n    def titulo_secao(texto, y, fim_x):\r\n        r = novo_rotulo(form, texto, MARGEM, y, _fonte('Segoe UI', 8.5, FontStyle.Bold), COR_ESCURO)\r\n        x_linha = MARGEM + r.PreferredWidth + 10\r\n        linha = novo_painel(form, x_linha, y + 8, fim_x - x_linha, 1, COR_LINHA)\r\n        return r\r\n\r\n    # ---------------- cabeçalho\r\n    icone = novo_painel(form, MARGEM, 14, 44, 44)\r\n    _ligar_paint(icone, _pintar_icone_doc)\r\n    novo_rotulo(form, 'QUANTITATIVOS', 92, 8, _fonte('Segoe UI', 17, FontStyle.Bold), COR_ESCURO)\r\n    novo_rotulo(form, 'Gerenciamento de quantitativos de obra', 94, 40, _fonte('Segoe UI Semibold', 9.5), COR_CINZA_CLARO)\r\n\r\n    # ---------------- identificação do arquivo\r\n    titulo_secao('IDENTIFICAÇÃO DO ARQUIVO', 82, MARGEM + LARG_UTIL)\r\n    X_CAMPO = MARGEM + 148\r\n    L_CAMPO = LARG_UTIL - 148\r\n    fonte_rotulo = _fonte('Segoe UI Semibold', 9.5)\r\n    fonte_campo = Font('Segoe UI', 9.5)\r\n\r\n    def campo_texto(y, w, valor):\r\n        p = novo_painel(form, X_CAMPO, y, w, 32)\r\n        _ligar_paint(p, _pintar_campo)\r\n        tb = TextBox()\r\n        tb.BorderStyle = getattr(BorderStyle, 'None')\r\n        tb.Font = fonte_campo\r\n        tb.ForeColor = Color.FromArgb(31, 41, 55)\r\n        tb.BackColor = BRANCO\r\n        tb.Text = valor\r\n        tb.Width = w - 22\r\n        tb.Location = Point(11, int((32 - tb.Height) / 2))\r\n        p.Controls.Add(tb)\r\n        return tb\r\n\r\n    novo_rotulo(form, 'Nome do arquivo:', MARGEM + 4, 110 + 7, fonte_rotulo, COR_CINZA_TXT)\r\n    name_box = campo_texto(110, L_CAMPO, 'Quantitativos')\r\n\r\n    novo_rotulo(form, 'Salvar na pasta:', MARGEM + 4, 150 + 7, fonte_rotulo, COR_CINZA_TXT)\r\n    folder_box = campo_texto(150, L_CAMPO - 52, '')\r\n\r\n    estado_hover = {}\r\n\r\n    def botao(x, y, w, h, estilo, texto, resultado=None):\r\n        b = Button()\r\n        b.Location = Point(x, y)\r\n        b.Size = Size(w, h)\r\n        b.FlatStyle = FlatStyle.Flat\r\n        b.FlatAppearance.BorderSize = 0\r\n        b.BackColor = BRANCO\r\n        b.Text = texto\r\n        b.TabStop = True\r\n        if resultado is not None:\r\n            b.DialogResult = resultado\r\n        chave = id(b)\r\n        estado_hover[chave] = False\r\n        b.Paint += _protegido(lambda s, e: _pintar_botao(e.Graphics, s.Width, s.Height, estilo, texto, estado_hover[chave]))\r\n\r\n        def entrou(s, e):\r\n            estado_hover[chave] = True\r\n            s.Invalidate()\r\n\r\n        def saiu(s, e):\r\n            estado_hover[chave] = False\r\n            s.Invalidate()\r\n        b.MouseEnter += _protegido(entrou)\r\n        b.MouseLeave += _protegido(saiu)\r\n        form.Controls.Add(b)\r\n        return b\r\n\r\n    browse = botao(X_CAMPO + L_CAMPO - 44, 150, 44, 32, 'mais', '...')\r\n\r\n    def escolher_pasta(sender, args):\r\n        dlg = FolderBrowserDialog()\r\n        dlg.Description = 'Selecione a pasta para salvar o quantitativo'\r\n        if os.path.isdir(folder_box.Text):\r\n            dlg.SelectedPath = folder_box.Text\r\n        if dlg.ShowDialog() == DialogResult.OK:\r\n            folder_box.Text = dlg.SelectedPath\r\n    browse.Click += escolher_pasta\r\n\r\n    # ---------------- itens do quantitativo\r\n    DISTINTIVO_L = 80\r\n    titulo_secao('ITENS DO QUANTITATIVO', 204, MARGEM + LARG_UTIL - DISTINTIVO_L - 14)\r\n    distintivo = novo_painel(form, MARGEM + LARG_UTIL - DISTINTIVO_L, 200, DISTINTIVO_L, 24)\r\n    texto_distintivo = {'t': '0 itens'}\r\n    _ligar_paint(distintivo, lambda gr, w, h: _pintar_distintivo(gr, w, h, texto_distintivo['t']))\r\n\r\n    ALTURA_AVISO = 76\r\n    Y_ROTULO = 236 + ALTURA_AVISO + 12\r\n    Y_TABELA = Y_ROTULO + 24\r\n    aviso = novo_painel(form, MARGEM, 236, LARG_UTIL, ALTURA_AVISO)\r\n    _ligar_paint(aviso, lambda gr, w, h: _pintar_info(\r\n        gr, w, h, [('Os pontos são exibidos independentemente de sua localização. '\r\n                    'Já as superfícies e os alinhamentos são listados somente quando salvos na pasta ', False),\r\n                   ('QTO', True),\r\n                   ('. Caso a pasta não exista, crie-a conforme o exemplo ao lado e transfira os objetos para ela.', False)]))\r\n\r\n    novo_rotulo(form, 'Marque os itens:', MARGEM, Y_ROTULO, _fonte('Segoe UI', 9, FontStyle.Bold), COR_ESCURO)\r\n\r\n    tabela = novo_painel(form, MARGEM, Y_TABELA, LARG_UTIL, 32 + ALTURA_LISTA + 40 + 2)\r\n    _ligar_paint(tabela, _pintar_tabela)\r\n    cab = novo_painel(tabela, 1, 1, LARG_UTIL - 2, 32)\r\n    _ligar_paint(cab, _pintar_cab_tabela)\r\n    lista = novo_painel(tabela, 1, 33, LARG_UTIL - 2, ALTURA_LISTA)\r\n    lista.AutoScroll = True\r\n    rodape = novo_painel(tabela, 1, 33 + ALTURA_LISTA, LARG_UTIL - 2, 40, COR_FUNDO_SUAVE)\r\n    _ligar_paint(rodape, _pintar_rodape_tabela)\r\n\r\n    precisa_rolar = len(itens) * ALTURA_LINHA > ALTURA_LISTA\r\n    larg_linha = LARG_UTIL - 2 - (18 if precisa_rolar else 0)\r\n\r\n    linhas = []\r\n\r\n    def atualizar_contagem(s=None, e=None):\r\n        n = len([c for c in linhas if c.Checked])\r\n        texto_distintivo['t'] = '%d %s' % (n, 'item' if n == 1 else 'itens')\r\n        distintivo.Invalidate()\r\n\r\n    def alternar(cb):\r\n        def f(s, e):\r\n            cb.Checked = not cb.Checked\r\n        return f\r\n\r\n    fonte_id = _fonte('Segoe UI Semibold', 9)\r\n    fonte_desc = _fonte('Segoe UI', 9)\r\n    for k, (tipo, nome) in enumerate(itens):\r\n        linha = novo_painel(lista, 0, k * ALTURA_LINHA, larg_linha, ALTURA_LINHA)\r\n        sep = Panel()\r\n        sep.Height = 1\r\n        sep.Dock = DockStyle.Bottom\r\n        sep.BackColor = Color.FromArgb(243, 244, 246)\r\n        linha.Controls.Add(sep)\r\n        cb = CheckBox()\r\n        cb.Text = ''\r\n        cb.AutoSize = False\r\n        cb.Size = Size(18, 18)\r\n        cb.Location = Point(16, 8)\r\n        cb.BackColor = BRANCO\r\n        cb.CheckedChanged += _protegido(atualizar_contagem)\r\n        linha.Controls.Add(cb)\r\n        r_id = novo_rotulo(linha, nome, 44, 8, fonte_id, COR_TEXTO, 66, 18)\r\n        r_desc = novo_rotulo(linha, descricoes.get((tipo, nome), ''), 112, 8, fonte_desc, COR_TEXTO, larg_linha - 112 - 12, 18)\r\n        r_desc.AutoEllipsis = True\r\n        for c in (linha, r_id, r_desc):\r\n            c.Click += _protegido(alternar(cb))\r\n        linhas.append(cb)\r\n\r\n    # rodapé da tabela: Selecionar todos | Desmarcar todos\r\n    def acao_rodape(x, tipo, texto, valor):\r\n        ic = novo_painel(rodape, x, 12, 16, 16, COR_FUNDO_SUAVE)\r\n        _ligar_paint(ic, lambda gr, w, h: _pintar_icone_acao(gr, w, h, tipo))\r\n        r = novo_rotulo(rodape, texto, x + 22, 11, _fonte('Segoe UI Semibold', 8.5), COR_AZUL)\r\n        r.BackColor = COR_FUNDO_SUAVE\r\n\r\n        def clicar(s, e):\r\n            for c in linhas:\r\n                c.Checked = valor\r\n        for c in (ic, r):\r\n            c.Cursor = Cursors.Hand\r\n            c.Click += _protegido(clicar)\r\n        return r.Left + r.PreferredWidth\r\n\r\n    fim1 = acao_rodape(16, 'todos', 'Selecionar todos', True)\r\n    novo_painel(rodape, fim1 + 14, 12, 1, 16, Color.FromArgb(209, 213, 219))\r\n    acao_rodape(fim1 + 14 + 1 + 14, 'nenhum', 'Desmarcar todos', False)\r\n\r\n    atualizar_contagem()\r\n\r\n    # ---------------- botões\r\n    y_botoes = Y_TABELA + 32 + ALTURA_LISTA + 40 + 2 + 18\r\n    create = botao(MARGEM + LARG_UTIL - 124, y_botoes, 124, 38, 'primario', 'CRIAR', DialogResult.OK)\r\n    cancel = botao(MARGEM + LARG_UTIL - 124 - 12 - 100, y_botoes, 100, 38, 'secundario', 'Cancelar', DialogResult.Cancel)\r\n    form.AcceptButton = create\r\n    form.CancelButton = cancel\r\n\r\n    form.ClientSize = Size(LARG, y_botoes + 38 + 24)\r\n    form.TopMost = True\r\n    estado_janela['mostrando'] = True\r\n    result = form.ShowDialog()\r\n    if result == DialogResult.OK:\r\n        coletar(linhas, folder_box, name_box)\r\n    form.Dispose()\r\n\r\n\r\ndef abrir():\r\n    # tenta o novo visual; se a janela nova não puder ser montada, usa a janela anterior\r\n    try:\r\n        abrir_novo()\r\n    except Exception:\r\n        if estado_janela['mostrando']:\r\n            raise\r\n        abrir_classico()\r\n\r\n\r\nt = Thread(ThreadStart(abrir))\r\nt.SetApartmentState(ApartmentState.STA)\r\nt.Start()\r\nt.Join()\r\n\r\nif 'nomes' not in saida:\r\n    raise Exception('Operação cancelada.')\r\nif saida['total'] == 0:\r\n    raise Exception('Marque ao menos um item.')\r\nif not saida['pasta'] or not saida['arquivo']:\r\n    raise Exception('Informe a pasta e o nome do arquivo.')\r\n\r\nfilename = saida['arquivo']\r\nif filename.lower().endswith('.xlsx'):\r\n    filename = filename[:-5]\r\nif not os.path.isdir(saida['pasta']):\r\n    os.makedirs(saida['pasta'])\r\nfullpath = os.path.join(saida['pasta'], filename + '.xlsx')\r\n\r\nOUT = [saida['nomes'], fullpath, saida['alinhamentos'], saida['pontos'], saida['ocultar']]",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "62ec6b75aebe483a90543c1eb72f9996",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "62f168fc72ba40d3984389700b15e600",
+          "Name": "IN[0]",
+          "Description": "Todas as superfícies do desenho",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "7c65eef205e74ffea133c5bcf2273036",
+          "Name": "IN[1]",
+          "Description": "Alinhamentos e grupos de pontos do desenho",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ca0100e237614cfa91ac95586cc6de8e",
+          "Name": "OUT",
+          "Description": "Lista com seleções e caminho",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "OUT = IN[0][0]",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "21a1fa8600864aa5851bd2e5241bfd16",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "9c4659791b3049f9a5a107990f2c67f5",
+          "Name": "IN[0]",
+          "Description": "Saída do painel",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "34134740965249369b7fc793697276b8",
+          "Name": "OUT",
+          "Description": "ExtrairSuperficies",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "OUT = IN[0][1]",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "b7321d1a4ac24bddb8f2ae2d21d1e2bf",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "27c0b3715b6b4ec7a78c3290d7f125bb",
+          "Name": "IN[0]",
+          "Description": "Saída do painel",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e0609e2390a4444fb8c6e86d40dd0e87",
+          "Name": "OUT",
+          "Description": "ExtrairCaminho",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "import clr\r\n\r\n# Lê alinhamentos e grupos de pontos do desenho ativo (API do Civil 3D).\r\n# Saída: [alinhamentos, grupos, erros]\r\n#   alinhamentos: [nome, descricao, length]\r\n#   grupos:       [nome, descricao, quantidade de pontos]\r\nfor _nome in ('AcDbMgd', 'AcCoreMgd', 'AecBaseMgd', 'AeccDbMgd'):\r\n    try:\r\n        clr.AddReference(_nome)\r\n    except:\r\n        pass\r\n\r\nfrom Autodesk.AutoCAD.DatabaseServices import HostApplicationServices, OpenMode, SymbolUtilityServices\r\nfrom Autodesk.Civil.ApplicationServices import CivilApplication\r\n\r\nESCONDER = ['_all points', '_no display']\r\n\r\nerros = []\r\nalinhamentos = []\r\ngrupos = []\r\n\r\n\r\ndef txt(v):\r\n    return '' if v is None else str(v)\r\n\r\n\r\ndef ler(obj, nome):\r\n    # lê uma propriedade; se o acesso direto falhar (\"property cannot be read\"), tenta por reflexão\r\n    try:\r\n        return getattr(obj, nome)\r\n    except Exception as e1:\r\n        erro = str(e1)\r\n    t = obj.GetType()\r\n    while t is not None:\r\n        try:\r\n            for p in t.GetProperties():\r\n                if str(p.Name) == nome and p.CanRead:\r\n                    return p.GetValue(obj, None)\r\n        except Exception as e2:\r\n            erro = str(e2)\r\n        t = t.BaseType\r\n    raise Exception('%s: %s' % (nome, erro))\r\n\r\n\r\ndef props_legiveis(obj):\r\n    nomes = []\r\n    try:\r\n        for p in obj.GetType().GetProperties():\r\n            try:\r\n                if p.CanRead:\r\n                    nomes.append(str(p.Name))\r\n            except:\r\n                pass\r\n    except Exception as e:\r\n        nomes.append('erro: ' + str(e))\r\n    return nomes\r\n\r\n\r\ndef contar_pontos(pg):\r\n    for attr in ('PointsCount', 'PointCount', 'NumberOfPoints'):\r\n        try:\r\n            v = ler(pg, attr)\r\n            if v is not None:\r\n                return int(v)\r\n        except:\r\n            pass\r\n    try:\r\n        return len(list(pg.GetPointNumbers()))\r\n    except:\r\n        return None\r\n\r\n\r\ndb = HostApplicationServices.WorkingDatabase\r\ncivdoc = CivilApplication.ActiveDocument\r\ntr = db.TransactionManager.StartTransaction()\r\n\r\ntry:\r\n    # ---- alinhamentos: qualquer tipo, dentro ou fora de site\r\n    ids = []\r\n    vistos = set()\r\n\r\n    def juntar(colecao):\r\n        for oid in colecao:\r\n            chave = str(oid.Handle)\r\n            if chave not in vistos:\r\n                vistos.add(chave)\r\n                ids.append(oid)\r\n\r\n    try:\r\n        juntar(civdoc.GetAlignmentIds())\r\n    except Exception as e:\r\n        erros.append('GetAlignmentIds: ' + str(e))\r\n\r\n    try:\r\n        for sid in civdoc.GetSiteIds():\r\n            site = tr.GetObject(sid, OpenMode.ForRead)\r\n            juntar(site.GetAlignmentIds())\r\n    except Exception as e:\r\n        erros.append('Sites: ' + str(e))\r\n\r\n    try:\r\n        ms = tr.GetObject(SymbolUtilityServices.GetBlockModelSpaceId(db), OpenMode.ForRead)\r\n        for oid in ms:\r\n            try:\r\n                rx = oid.ObjectClass\r\n                if str(rx.DxfName).upper() == 'AECC_ALIGNMENT' or str(rx.Name) == 'AeccDbAlignment':\r\n                    juntar([oid])\r\n            except:\r\n                pass\r\n    except Exception as e:\r\n        erros.append('ModelSpace: ' + str(e))\r\n\r\n    for oid in ids:\r\n        try:\r\n            al = tr.GetObject(oid, OpenMode.ForRead)\r\n            alinhamentos.append([txt(al.Name), txt(al.Description), float(al.Length)])\r\n        except Exception as e:\r\n            erros.append('Alinhamento: ' + str(e))\r\n\r\n    # ---- grupos de pontos (esconde os padrão do Civil 3D)\r\n    def listar_grupos():\r\n        try:\r\n            erros.append('info: membros de CivilDocument com Point: ' + ', '.join([m for m in dir(civdoc) if 'oint' in m]))\r\n        except Exception as e:\r\n            erros.append('info dir(civdoc): ' + str(e))\r\n        pgs = civdoc.PointGroups\r\n        try:\r\n            erros.append('info: membros de PointGroups: ' + ', '.join([m for m in dir(pgs) if not m.startswith('_')]))\r\n        except Exception as e:\r\n            erros.append('info dir(pgs): ' + str(e))\r\n        achados = []\r\n        # 1) iteração direta\r\n        try:\r\n            for it in pgs:\r\n                achados.append(it)\r\n        except Exception as e:\r\n            erros.append('PointGroups (iteração): ' + str(e))\r\n        # 2) enumerador manual\r\n        if not achados:\r\n            try:\r\n                en = pgs.GetEnumerator()\r\n                while en.MoveNext():\r\n                    achados.append(en.Current)\r\n            except Exception as e:\r\n                erros.append('PointGroups (enumerador): ' + str(e))\r\n        # 3) por posição\r\n        if not achados:\r\n            try:\r\n                total = int(pgs.Count)\r\n            except Exception as e:\r\n                total = 0\r\n                erros.append('PointGroups (Count): ' + str(e))\r\n            for i in range(total):\r\n                it = None\r\n                for obter in (lambda: pgs.get_Item(i), lambda: pgs[i], lambda: pgs.Item[i]):\r\n                    try:\r\n                        it = obter()\r\n                        break\r\n                    except Exception as e:\r\n                        erros.append('PointGroups (posição %d): %s' % (i, e))\r\n                if it is not None:\r\n                    achados.append(it)\r\n        erros.append('info: PointGroups do tipo %s, %d encontrados' % (type(pgs).__name__, len(achados)))\r\n        return achados\r\n\r\n    try:\r\n        for item in listar_grupos():\r\n            try:\r\n                pg = item\r\n                if type(item).__name__ == 'ObjectId':\r\n                    pg = tr.GetObject(item, OpenMode.ForRead)\r\n                erros.append('info: grupo do tipo %s, propriedades legíveis: %s' % (type(pg).__name__, ', '.join(props_legiveis(pg))))\r\n                nome = txt(ler(pg, 'Name'))\r\n                if nome.strip().lower() in ESCONDER:\r\n                    continue\r\n                try:\r\n                    desc = txt(ler(pg, 'Description'))\r\n                except Exception as e:\r\n                    desc = ''\r\n                    erros.append('info: descrição ilegível em %s (%s)' % (nome, e))\r\n                grupos.append([nome, desc, contar_pontos(pg)])\r\n            except Exception as e:\r\n                erros.append('Grupo de pontos: ' + str(e))\r\n    except Exception as e:\r\n        erros.append('PointGroups: ' + str(e))\r\n\r\n    tr.Commit()\r\nfinally:\r\n    tr.Dispose()\r\n\r\nOUT = [alinhamentos, grupos, erros]",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "c6e1a58c2994426a979bfbfa17aaf375",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "e6c203613a424de99ab3925f8b3f5b5d",
+          "Name": "IN[0]",
+          "Description": "Documento atual",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "efa791d465e647719c0ec19021b9cfab",
+          "Name": "OUT",
+          "Description": "Alinhamentos, grupos de pontos e erros",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "import re\r\n\r\n# Monta as linhas de alinhamentos e grupos de pontos marcados no painel.\r\n# IN[0] = saída do painel   [superficies, caminho, alinhamentos, pontos]\r\n# IN[1] = saída do loader   [alinhamentos, grupos, erros]\r\npainel = IN[0]\r\ndados = IN[1]\r\n\r\nsel_al = painel[2] if len(painel) > 2 and painel[2] is not None else []\r\nsel_pt = painel[3] if len(painel) > 3 and painel[3] is not None else []\r\n\r\n\r\ndef chave_ordem(nome):\r\n    base = nome.lstrip('{}[]()<>_-. ')\r\n    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\\d+)', base)]\r\n\r\n\r\nlinhas = []\r\n\r\nfor e in sorted(dados[0], key=lambda e: chave_ordem(e[0])):\r\n    if e[0] in sel_al:\r\n        linhas.append([e[0], e[1], 'm', e[2]])\r\n\r\nfor e in sorted(dados[1], key=lambda e: chave_ordem(e[0])):\r\n    if e[0] in sel_pt:\r\n        if e[2] is None:\r\n            raise Exception('Não foi possível contar os pontos do grupo: ' + e[0])\r\n        linhas.append([e[0], e[1], 'un.', int(e[2])])\r\n\r\nOUT = linhas",
+      "Engine": "PythonNet3",
+      "VariableInputPorts": true,
+      "Id": "75b39ddb93f44087bda6ca1bf0ece033",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "fd367fda4d7946dfaf69ec22d3394131",
+          "Name": "IN[0]",
+          "Description": "Saída do painel",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "afe1f9f1134d4ed4a1fdea85a7272675",
+          "Name": "IN[1]",
+          "Description": "Alinhamentos e grupos do desenho",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "cd2884ed68364ccb87eb01c5ab6b0bff",
+          "Name": "OUT",
+          "Description": "Linhas dos alinhamentos e grupos de pontos marcados",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 420.0,
+      "WatchHeight": 300.0,
+      "Id": "3912bf0bb901496ab3048640814254f7",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "831267e8ea7349679d09b7b324c465be",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7b01e124ccb5413abbc38277ed27c6c5",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "8c54d3eedd3b4d398e6552efa07fbb29",
+      "End": "e47da96482f64d4581f45c7df6b7458d",
+      "Id": "227f19f8370646c6a35891713bee4d22",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "8c54d3eedd3b4d398e6552efa07fbb29",
+      "End": "749ffc0e0678439c80b4f42a1e183caf",
+      "Id": "34661777b7e049f3937d97a5a5a6ba21",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f86db763b44b42dc94c65f5181c164b1",
+      "End": "ed109039aa64401aaebce1ea554864b2",
+      "Id": "cae4426884c3413cb9fe4280194d2348",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f86db763b44b42dc94c65f5181c164b1",
+      "End": "65d9463567c1465794b7ac49a165bbf5",
+      "Id": "4f7c3ee80c2e4f1ba69a0295b47feeb8",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f334fa48e2b34294be88b1651d7271e0",
+      "End": "345de2c5e50f48e9ab1f5fd4c3cc505e",
+      "Id": "09eeb1831fbd47f596631cc748a34c33",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "661c4038ee7f4bcd9e840afbab013fb9",
+      "End": "5962c3d0a085431fbed2ea459b0949a0",
+      "Id": "2fdd5602efee46b493bd9f4be4af2c6d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "661c4038ee7f4bcd9e840afbab013fb9",
+      "End": "9f3b241b784f4a30b2984f33dd8feda9",
+      "Id": "28af50cea83942a58966d0b2166b06e2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0149d4117ee74b40947a73bf551d1803",
+      "End": "d2fae51847184968b46abf8a7b5525b2",
+      "Id": "8ea1b3c9cbb24f339b003e19363a7aeb",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0149d4117ee74b40947a73bf551d1803",
+      "End": "62f168fc72ba40d3984389700b15e600",
+      "Id": "8fccdb56a2c546719d422a60fc11ee6d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2bd63da87bb849e3804b65ae9dd5991a",
+      "End": "3018819133f84159bfcea8674ccdbf92",
+      "Id": "a9577d30f6f04cc88cb0598ac670a1c2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2bd63da87bb849e3804b65ae9dd5991a",
+      "End": "e6c203613a424de99ab3925f8b3f5b5d",
+      "Id": "f3e78bd7c2804340ac02be36f1ac5b7d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d0babada2a894496ac70bd885c49f346",
+      "End": "e8237fd176254539b93284cbf872d63f",
+      "Id": "9a2ccd78e8d64d439692a0f03bd945be",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d0babada2a894496ac70bd885c49f346",
+      "End": "8697cb34a7074b16b9edf70358529053",
+      "Id": "d6598d9791d14a23b36daf68ade3e7eb",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6aff3525b126469fbef4f2e2791642e6",
+      "End": "8ca4f64c8a5c4ba89b321807b7625809",
+      "Id": "2b8632a67ad547eb893b7980de74e275",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6aff3525b126469fbef4f2e2791642e6",
+      "End": "2b26699b89274acd96a30088a9776920",
+      "Id": "552b27af171a4d339b118604b6685579",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0918d540e3ab417694c575e23030fdf3",
+      "End": "8ff6915e18db4efe8011f924957a6967",
+      "Id": "81af3929c064423481f6e753874a661f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "f587e3debe6a4849b145340b86b72402",
+      "End": "3bb05a90565c4a3da3b66606828f26ce",
+      "Id": "cb516d6b0c1546e3b03222879a74c254",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "58c23f4ae7b74873bd7aebc0adb59217",
+      "End": "177dead4a46044a899f248d7ceda389e",
+      "Id": "66dc374cb585406ab89e73d0efd6beb4",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "58c23f4ae7b74873bd7aebc0adb59217",
+      "End": "4670bdf08424417db4d15acbb933cda2",
+      "Id": "41cd437ae5ea428bb1cf9466eeaa893f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c0d2e0719eed4deaaf268cecbc9985cc",
+      "End": "fc42f1d215a940ac9456087741afcae6",
+      "Id": "f17370561dd94baab24b3da48bcf7f51",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2ba4f4fb269145d3bd0283db06018967",
+      "End": "29a77cc65f7641ccb56f9fc6587f9b40",
+      "Id": "3be2e792fd874b219880dc373d3b5896",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c93f9f852c16461f9921b59b14cde6e1",
+      "End": "7bc19661890843de9c09d79e6f462942",
+      "Id": "dee844fb2b774073854066eeb3c49e11",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4f7d65d0a5c949f88bbb689c6f48d780",
+      "End": "08c189c2b5b5497c932bc8e5569d77fd",
+      "Id": "ab72c8e51b0440179b2f316d0bc1c427",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d31fddb0d33d4b51bdd9093227c2e244",
+      "End": "73c4615deac94e3ebc5dcbbb8c950691",
+      "Id": "7fdc6affd4bb441db2d6f63f56d87899",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "146f1c437bed4409a21556c869e61ba8",
+      "End": "643d44ee26ae4692af210d3d822b10be",
+      "Id": "b9cb597d6e4e4af2bd1bbbf0a05a256e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "146f1c437bed4409a21556c869e61ba8",
+      "End": "3594fe9c117146bc82a5fc2af01e4dc3",
+      "Id": "61dbcee4c1c240f8b182687914d8e986",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "146f1c437bed4409a21556c869e61ba8",
+      "End": "29e6f13b01b04f0fa26227036af330bd",
+      "Id": "ec22337c53aa40359ffc5c71611ece94",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "146f1c437bed4409a21556c869e61ba8",
+      "End": "96acc744daca4e6592dba3a9bc8fee4b",
+      "Id": "5e11179b58aa4446825e3c3f5d515eb9",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "146f1c437bed4409a21556c869e61ba8",
+      "End": "51d6a02d6e164867acf01e461260f9a9",
+      "Id": "a70aaaabfd444d4dba97ea237e744738",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "146f1c437bed4409a21556c869e61ba8",
+      "End": "cc31fe0f848140f8be95943907d0db1d",
+      "Id": "c5b6c059c2d0473ba96818baa484f402",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1a79e5f16a924040939afb1089b0ce07",
+      "End": "78b7c3fab6f14381bb34853d4f529d53",
+      "Id": "07ca07ad37514380ab463d194e60770b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1a79e5f16a924040939afb1089b0ce07",
+      "End": "ed620a4329074761846c40404b69e6ba",
+      "Id": "dfcbba2f488746048cc76f991e711899",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9320af157c3c45308acec8d3502bc9f5",
+      "End": "c691ddbaa3224889982bd22297ef08ec",
+      "Id": "36cd308fd7a5450a93e57e9e33bb222d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9320af157c3c45308acec8d3502bc9f5",
+      "End": "e4056db5e49041f480eaa724ffaf72fc",
+      "Id": "7669444494ec4d24bd9b86b426f658eb",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4e90c829ed7d4951b4fdae22c5e87881",
+      "End": "76fe772402ab4c62a47ad4432bb575e5",
+      "Id": "f015477afd5f4a7cb099c91b63fba579",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4e90c829ed7d4951b4fdae22c5e87881",
+      "End": "a753482109354aa5af0b1ab965946088",
+      "Id": "efe42ded74684c848efce1b0ed78cfc3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "af62550d7ae540be809a30147c6f6f84",
+      "End": "d908e71174cd42c785dabd475cf48ff7",
+      "Id": "6660ab42565541a4bfa0ed005cfa1641",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "af62550d7ae540be809a30147c6f6f84",
+      "End": "883498a3842549d6a4cbcc7102d7d7c3",
+      "Id": "4047d82703d342ef8f8ab6ee2f70586f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ca0100e237614cfa91ac95586cc6de8e",
+      "End": "9c4659791b3049f9a5a107990f2c67f5",
+      "Id": "5ae6bff85aae4872abe51fc33d7d3069",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ca0100e237614cfa91ac95586cc6de8e",
+      "End": "27c0b3715b6b4ec7a78c3290d7f125bb",
+      "Id": "283bdc20ef3b462a9d15bca60e3f0c59",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ca0100e237614cfa91ac95586cc6de8e",
+      "End": "fd367fda4d7946dfaf69ec22d3394131",
+      "Id": "faf5186e6592458fbae9cc3f8d3c2215",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ca0100e237614cfa91ac95586cc6de8e",
+      "End": "417b3e6858694c96ac86ded57af9967e",
+      "Id": "33b8e436671e4c87b1ef1a39001f8b8a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "34134740965249369b7fc793697276b8",
+      "End": "88457e3c9a6147ebad48920577a837ee",
+      "Id": "fcedbb17ecfb45b2884e0a75d61cd166",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e0609e2390a4444fb8c6e86d40dd0e87",
+      "End": "6542e330945846d0aeb95a9552b2c885",
+      "Id": "0dc72f7801004c978ea2bd9b5f697620",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "efa791d465e647719c0ec19021b9cfab",
+      "End": "7c65eef205e74ffea133c5bcf2273036",
+      "Id": "d17dd9a5df684510853d84509e8e7f62",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "efa791d465e647719c0ec19021b9cfab",
+      "End": "afe1f9f1134d4ed4a1fdea85a7272675",
+      "Id": "4ed438bdd0d7437ca6366db69c98424d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "efa791d465e647719c0ec19021b9cfab",
+      "End": "831267e8ea7349679d09b7b324c465be",
+      "Id": "17e748f4d9454451979051e1f91890d3",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "cd2884ed68364ccb87eb01c5ab6b0bff",
+      "End": "6a1382adbd9140218a2984fa7979a3b5",
+      "Id": "94f02e016ede4f7383cee303dede5ee9",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "3.6",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "4.1.2.5356",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "16e29ce98ac74cbc87271d50e7143898",
+        "Name": "SuperficieNormal",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -739.4144622223621,
+        "Y": -656.3127622221233
+      },
+      {
+        "Id": "3a11fccf42c74789971fae5fc5cb8b4c",
+        "Name": "IdentificarTipo",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2110.164170332445,
+        "Y": 264.21482862211985
+      },
+      {
+        "Id": "0549402bbcd24f76b101fb590a7b8c4a",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 186.45741715568624,
+        "Y": -1028.787689673138
+      },
+      {
+        "Id": "8e8f9eae39c345eeadf4dba5de3b61f7",
+        "Name": "TinSurface",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -951.2875937265715,
+        "Y": -506.91410679762475
+      },
+      {
+        "Id": "ed083149040b4765b7826d507d17a7d0",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1948.9890092953824,
+        "Y": -771.3003131012467
+      },
+      {
+        "Id": "f0775ec3064c42608b9762c50e6402c7",
+        "Name": "ObterDescricao",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2155.850990911589,
+        "Y": 744.7634311385991
+      },
+      {
+        "Id": "02f49083dd5348e3b705a1c804433ea7",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -855.4827863192853,
+        "Y": 195.34895109076245
+      },
+      {
+        "Id": "c16cd6c2683c48808d6b14b68086ddae",
+        "Name": "Superficies",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -6001.9315879012875,
+        "Y": 1152.4663692626048
+      },
+      {
+        "Id": "4d517ecaf20b432d8cd3ec1f9cda0786",
+        "Name": "Document.Current",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -6507.453542758034,
+        "Y": 1166.0855859713377
+      },
+      {
+        "Id": "39569b079edc4237b67dc892a1758866",
+        "Name": "ObterCodigo",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2648.9150352231013,
+        "Y": 1582.849862851796
+      },
+      {
+        "Id": "7ce2080b43b249858b60a12db2ab57bd",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2218.9418158023245,
+        "Y": 1184.2408072968774
+      },
+      {
+        "Id": "c5b626387f0e4432901fe065ab05537d",
+        "Name": "ifUnidade",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 508.9643176235524,
+        "Y": -692.0485526765921
+      },
+      {
+        "Id": "715f9bcdc8334f4b9843a9cf0e0f16a1",
+        "Name": "m2",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 245.97035567106923,
+        "Y": -607.9969315518133
+      },
+      {
+        "Id": "36511fbb612d4e328cf59a8d2296af0c",
+        "Name": "m3",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 249.12508839176775,
+        "Y": -465.27569832833603
+      },
+      {
+        "Id": "a8ef7e1d70ae4d1d9bd06a1c1dd5f66e",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 888.7828536226134,
+        "Y": -908.1964706167998
+      },
+      {
+        "Id": "4bef4de36a8a4fce8d6e95f69a06494d",
+        "Name": "ListaDadosSuperficies",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1088.3299411222768,
+        "Y": 1628.8612987726588
+      },
+      {
+        "Id": "e80d9c0ecf524cf6b4fc21900a52cc89",
+        "Name": "Data.OpenXMLExportExcel",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3821.7726413994446,
+        "Y": 211.41257234262696
+      },
+      {
+        "Id": "65651caa34e44c498e1d3bc009dcaa89",
+        "Name": "Caminho do arquivo Excel",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3029.851644387124,
+        "Y": -207.40200409113817
+      },
+      {
+        "Id": "b51068bf2fd145f1b278d9128d811932",
+        "Name": "Nome da aba",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3033.0356498985684,
+        "Y": 20.375013390054846
+      },
+      {
+        "Id": "3cc9fa63cdf04f37866ef3f2975a34bb",
+        "Name": "LinhaInicial",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3331.0832031343175,
+        "Y": 379.87007264662884
+      },
+      {
+        "Id": "9c477d5e07aa40df9c8e5f5a296cce3f",
+        "Name": "ColunaInicial",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3328.920291759659,
+        "Y": 524.0952380900471
+      },
+      {
+        "Id": "09d8c83485bd407faef8f8304571963d",
+        "Name": "Sobrescrever",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3321.977173932,
+        "Y": 664.5103084986237
+      },
+      {
+        "Id": "942a8494e2c34669864872956457d0ae",
+        "Name": "EscreverComoTexto",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 3327.9048207793985,
+        "Y": 834.4361847907015
+      },
+      {
+        "Id": "c68c69c091b64260b378ef2e9627d184",
+        "Name": "Superfícies (separadas por vírgula, sem espaço)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -6002.465021848658,
+        "Y": 2306.713198583883
+      },
+      {
+        "Id": "9089e10c02e54566853e32ee638016f7",
+        "Name": "String.Split",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -5437.126499752609,
+        "Y": 2480.1204225479437
+      },
+      {
+        "Id": "cd1db71b58e747eb871ac30d4e89dfc3",
+        "Name": "Separador",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -5698.935490278236,
+        "Y": 2572.7328685094226
+      },
+      {
+        "Id": "7f3138ed8e9e4dfb9bc4b41d2e222c5e",
+        "Name": "SelecionarSuperficies",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -4392.6728364465,
+        "Y": 1648.4784400041601
+      },
+      {
+        "Id": "3a7869e8129f406d8a6e30bd49e8ec25",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -5115.37820791338,
+        "Y": 2714.198407683027
+      },
+      {
+        "Id": "6b3ccff8efad499b91567f4588aa657b",
+        "Name": "ObterAreas",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2656.805778456724,
+        "Y": 1864.2993105131497
+      },
+      {
+        "Id": "a4ee9dba61bf4d678d70ca69000a2578",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -4105.70067279449,
+        "Y": 1318.4207613465687
+      },
+      {
+        "Id": "48b23f58b580434691e49d54ad8d8a79",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2120.769164460712,
+        "Y": 1715.5889146929558
+      },
+      {
+        "Id": "574c480618d94ad8ab2356e5b31a3bcf",
+        "Name": "ObterVolume",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2653.570059437119,
+        "Y": 2123.2615920880444
+      },
+      {
+        "Id": "cfefd170a3a74996a19bf1b4dc83decd",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -2385.4173789156907,
+        "Y": 2250.4779719224157
+      },
+      {
+        "Id": "e34ec15d9ecd4b8a82e5b76b4c772da6",
+        "Name": "ObterQuantidades",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1485.3286780086373,
+        "Y": 2273.739283048992
+      },
+      {
+        "Id": "fa3892d9d5604959b90cbba0767fa306",
+        "Name": "Tabela do quantitativo",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1398.2110541144307,
+        "Y": 1920.471332104772
+      },
+      {
+        "Id": "ce4fb9a1c512490388e6c90ea6810c84",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1548.5145238205162,
+        "Y": 2185.7871537155106
+      },
+      {
+        "Id": "aa1ac93901f04841a7b4e4de7fdbc296",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1319.3139666460927,
+        "Y": 1163.2010471141189
+      },
+      {
+        "Id": "2a71871bd8574d5399e4f0c16be03400",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -1158.3153407120176,
+        "Y": 2514.1027180677474
+      },
+      {
+        "Id": "62ec6b75aebe483a90543c1eb72f9996",
+        "Name": "PainelQuantitativos",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -6000.0,
+        "Y": 2850.0
+      },
+      {
+        "Id": "21a1fa8600864aa5851bd2e5241bfd16",
+        "Name": "ExtrairSuperficies",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -5300.0,
+        "Y": 3100.0
+      },
+      {
+        "Id": "b7321d1a4ac24bddb8f2ae2d21d1e2bf",
+        "Name": "ExtrairCaminho",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -5300.0,
+        "Y": 3280.0
+      },
+      {
+        "Id": "c6e1a58c2994426a979bfbfa17aaf375",
+        "Name": "CarregarAlinhamentosEPontos",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -6500.0,
+        "Y": 3000.0
+      },
+      {
+        "Id": "75b39ddb93f44087bda6ca1bf0ece033",
+        "Name": "LinhasAlinhamentosEPontos",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 800.0,
+        "Y": 2400.0
+      },
+      {
+        "Id": "3912bf0bb901496ab3048640814254f7",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": -6000.0,
+        "Y": 3500.0
+      }
+    ],
+    "Annotations": [],
+    "X": -1889.4878476303213,
+    "Y": 228.71661433004584,
+    "Zoom": 0.6631106162298674
+  }
+}
