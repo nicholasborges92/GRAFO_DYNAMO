@@ -12,8 +12,6 @@ Conteúdo do repositório
 
 •README.md — instruções de uso, descrição das entradas e limitações.
 
-•[incluir, se autorizado] — desenho de exemplo, planilha de saída ou capturas ilustrativas.
-
 
 Antes de publicar exemplos de projeto ou planilhas, confirme que há autorização para compartilhá-los e remova informações confidenciais ou identificáveis.
 
@@ -21,13 +19,13 @@ Requisitos
 
 Preencha e confirme os requisitos correspondentes à versão disponibilizada do grafo:
 
-•Autodesk Civil 3D: [informar versão testada].
+•Autodesk Civil 3D: 2026
 
-•Dynamo integrado ao Civil 3D: [informar versão testada].
+•Dynamo integrado ao Civil 3D: 4.1.2.5356
 
-•Sistema operacional: [informar, se relevante].
+•Sistema operacional: Microsoft Window
 
-•Dependências, pacotes ou nós externos: [informar; escrever “nenhum” somente após verificar o grafo].
+•Dependências, pacotes ou nós externos: nenhum
 
 O grafo deve ser aberto no Dynamo integrado ao Civil 3D, com o desenho de origem aberto. O repositório não inclui necessariamente um desenho de projeto de exemplo.
 
