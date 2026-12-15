@@ -1,101 +1,110 @@
-# GRAFO_DYNAMO
+# Civil 3D Dynamo Quantity Extraction
 
-Grafo Dynamo para extração de quantitativos no Civil 3D
+A Dynamo graph for extracting geometric measures and counts from a road design opened in Autodesk Civil 3D and organizing the results as construction quantities. It was demonstrated as part of a workflow connecting a digital model, service classification, and cost references.
 
-Este repositório contém o grafo Dynamo Quantitativos.dyn, desenvolvido para extrair medidas geométricas e contagens de um desenho rodoviário aberto no Civil 3D e organizar os resultados em uma planilha de quantitativos.
+The graph supports quantity extraction from the model. It does not, by itself, select or validate payable services or cost compositions.
 
-O grafo foi utilizado como parte de uma demonstração de integração entre modelo digital, classificação de serviços e referências de custos. Ele auxilia a extração de dados do modelo; não seleciona nem valida, por si só, serviços ou composições de custos.
+## Workflow
 
-Conteúdo do repositório
+```mermaid
+flowchart LR
+    A[Civil 3D road design] --> B[Surfaces, alignments, and point groups]
+    B --> C[Quantitativos.dyn]
+    C --> D[Geometric measures and counts]
+    D --> E[Technical checking of units and measurement rules]
+    E --> F[Service classification and cost review]
+```
 
-•Quantitativos.dyn — grafo Dynamo utilizado na demonstração.
+## Repository contents
 
-•README.md — instruções de uso, descrição das entradas e limitações.
+| File | Purpose |
+|---|---|
+| `Quantitativos.dyn` | Dynamo graph used in the demonstration |
+| `README.md` | Inputs, execution steps, checking guidance, and limitations |
 
+No sample project drawing is included. Before publishing project examples or spreadsheets, confirm authorization to share them and remove confidential or identifiable information.
 
-Antes de publicar exemplos de projeto ou planilhas, confirme que há autorização para compartilhá-los e remova informações confidenciais ou identificáveis.
+## Requirements
 
-Requisitos
+- Autodesk Civil 3D 2026
+- Dynamo integrated with Civil 3D, version 4.1.2.5356
+- Microsoft Windows
+- No external Dynamo packages or custom nodes were required in the demonstrated version
 
-Preencha e confirme os requisitos correspondentes à versão disponibilizada do grafo:
+Open the graph in Dynamo integrated with Civil 3D while the source drawing is open.
 
-•Autodesk Civil 3D: 2026
+## What the graph reads
 
-•Dynamo integrado ao Civil 3D: 4.1.2.5356
+In the demonstrated execution, the user specifies the surface list. The case study used the surfaces `Volume01` and `Estrada_Datum`. The graph also reads alignments and point groups.
 
-•Sistema operacional: Microsoft Window
+- Surfaces and alignments are listed when associated with the `QTO` folder.
+- Point groups are queried separately.
+- For ordinary surfaces, the graph reads `Surface.Area`.
+- For volume surfaces, it reads adjusted cut and fill volumes and may use alternative properties when necessary.
+- Alignments are recorded through `Length`, in metres.
+- Point groups are recorded by count.
+- When a description contains semicolon-separated parts, the workflow can generate separate cut (`.01`) and fill (`.02`) rows. Otherwise, it records only the larger measure; it does not automatically add cut and fill.
 
-•Dependências, pacotes ou nós externos: nenhum
+## How to run
 
-O grafo deve ser aberto no Dynamo integrado ao Civil 3D, com o desenho de origem aberto. O repositório não inclui necessariamente um desenho de projeto de exemplo.
+1. Back up the drawing before running the graph.
+2. Open the Civil 3D drawing containing the surfaces, alignments, and point groups to be queried.
+3. Confirm that the objects to be listed are associated with the `QTO` folder, as expected by the graph.
+4. Open Dynamo integrated with Civil 3D and load `Quantitativos.dyn`.
+5. Enter or check the required surface names. The case study used `Volume01` and `Estrada_Datum`; replace them with names from your drawing.
+6. Review all inputs and the execution mode before running the graph.
+7. Run the graph and check every result and unit before exporting or using the quantities.
+8. Record the drawing, Civil 3D, and Dynamo versions, plus every input change.
 
-O que o grafo consulta
+Confirm the input configuration directly in the supplied `.dyn` file: node names, output paths, and execution mode may vary between versions.
 
-Na execução demonstrada, a lista de superfícies é indicada pelo usuário. No arquivo utilizado no estudo, foram informadas as superfícies Volume01 e Estrada_Datum. O grafo também consulta alinhamentos e grupos de pontos.
+## Checking the output
 
-Superfícies e alinhamentos são listados quando associados à pasta QTO. Grupos de pontos são consultados separadamente. Para superfícies comuns, o grafo lê Surface.Area. Para superfícies de volume, consulta os volumes ajustados de corte e aterro e pode recorrer a propriedades alternativas quando necessário.
+Before using extracted quantities, verify that:
 
-A rotina registra alinhamentos pela propriedade Length, em metros, e grupos de pontos por contagem. Quando a descrição contém partes separadas por ponto e vírgula, o fluxo pode gerar linhas distintas para corte (.01) e aterro (.02). Sem essa condição, registra apenas a maior medida; não soma automaticamente as medidas de corte e aterro.
+- each object is associated with the expected surface, alignment, or point group;
+- each unit matches the unit shown in the output;
+- cut and fill were separated or recorded by the larger measure according to the object description;
+- results agree with the drawing properties and the applicable service measurement rule.
 
-Como executar
+Keep the original output and record any unit conversion in separate fields, including the factor applied and its justification. Do not overwrite extracted values without preserving provenance.
 
-1.Faça uma cópia de segurança do desenho antes de executar o grafo.
+## Limitations
 
-2.Abra no Civil 3D o desenho que contém as superfícies, alinhamentos e grupos de pontos a consultar.
+The graph does not autonomously classify the payable service and does not determine material category or strength, construction method, equipment, material source, average haul distance, compaction criteria, or contractual measurement rules. Those attributes must come from the design, specifications, or a documented technical decision.
 
-3.Confira se os objetos que devem ser listados estão associados à pasta QTO, conforme a organização esperada pelo grafo.
+Running the graph is not independent validation of the quantities. Results must be checked by a qualified professional against the native drawing, its properties, and the applicable measurement rules. Service and cost-composition selection requires separate contextual analysis.
 
-4.Abra o Dynamo integrado ao Civil 3D e carregue Quantitativos.dyn.
+The graph was demonstrated in one Brazilian road-earthwork case. Its use in other projects, software versions, disciplines, or jurisdictions was not validated by that demonstration.
 
-5.Informe ou confira os nomes das superfícies requeridas pelo grafo. Os nomes usados no estudo foram Volume01 e Estrada_Datum; substitua-os pelos nomes existentes no seu desenho.
+## Reproducibility record
 
-6.Revise as entradas e o modo de execução antes de rodar o grafo.
+For each execution, record at least:
 
-7.Execute o grafo e confira os resultados e as unidades para cada objeto antes de exportar ou utilizar os quantitativos.
+- graph version or identifier;
+- Civil 3D and Dynamo versions;
+- drawing identifier and date;
+- surface and object names used;
+- user-changed inputs and options;
+- output file and units;
+- conversions performed after extraction;
+- checks and adjustments made by the responsible professional.
 
-8.Registre a versão do desenho, do Civil 3D e do Dynamo, além das alterações feitas nas entradas.
+## Related repositories
 
-As etapas acima são orientações gerais. Confirme a configuração das entradas diretamente no arquivo .dyn disponibilizado, pois nomes de nós, caminhos de saída e modo de execução podem variar entre versões.
+- [INTERFACE](https://github.com/nicholasborges92/INTERFACE) — local demonstrator for quantities, mappings, and preliminary costs
+- [auditoria_nlp_sicro](https://github.com/nicholasborges92/auditoria_nlp_sicro) — audit and text-classification baseline for SICRO records mapped to ABNT NBR 15965
 
-Estrutura dos dados e conferência
+## License
 
-O grafo extrai medidas geométricas ou contagens. Antes de utilizar os resultados, confira:
+No license has been selected yet. Public access to this repository should not be interpreted as permission to reuse, modify, or redistribute its contents.
 
-•se cada objeto foi associado à superfície, alinhamento ou grupo de pontos esperado;
+---
 
-•se a unidade de cada medida corresponde à unidade apresentada na saída;
+## Resumo em português
 
-•se corte e aterro foram separados ou registrados pela maior medida, conforme a descrição do objeto;
+Este repositório contém o grafo Dynamo `Quantitativos.dyn`, desenvolvido para extrair medidas geométricas e contagens de um desenho rodoviário aberto no Civil 3D e organizar os resultados em uma planilha de quantitativos.
 
-•se os resultados são coerentes com as propriedades do desenho e com a regra de medição do serviço.
+O grafo foi utilizado em uma demonstração de integração entre modelo digital, classificação de serviços e referências de custos. Ele auxilia a extração de dados do modelo, mas não seleciona nem valida, por si só, serviços ou composições de custos.
 
-Guarde a saída original e registre eventuais conversões de unidade em campos separados, com o fator aplicado e sua justificativa. Não substitua os valores extraídos sem preservar a proveniência do dado de origem.
-
-Limitações de uso
-
-O grafo não classifica autonomamente o serviço remunerável e não determina categoria ou resistência do material, método executivo, equipamento, origem do material, distância média de transporte (DMT), critérios de compactação ou regra contratual de medição. Esses atributos devem ser obtidos do projeto, de especificações ou de decisão técnica documentada.
-
-A execução do grafo não constitui validação independente dos quantitativos. Os resultados devem ser conferidos por profissional responsável contra o desenho nativo, suas propriedades e as regras de medição aplicáveis. A seleção de serviços e de composições de custo requer análise contextual separada.
-
-O grafo foi demonstrado em um caso de terraplenagem rodoviária no Brasil. Sua aplicação a outros projetos, versões de software, disciplinas ou jurisdições não foi validada por essa demonstração.
-
-Reprodutibilidade
-
-Para documentar uma execução, registre pelo menos:
-
-•versão ou identificação do grafo;
-
-•versões do Civil 3D e do Dynamo;
-
-•identificação e data do desenho consultado;
-
-•nomes das superfícies e dos objetos utilizados;
-
-•entradas e opções alteradas pelo usuário;
-
-•arquivo de saída e unidades;
-
-•conversões realizadas após a extração;
-
-•verificações e ajustes efetuados por responsável técnico.
-
+Requisitos da versão demonstrada: Autodesk Civil 3D 2026, Dynamo integrado ao Civil 3D 4.1.2.5356 e Microsoft Windows, sem pacotes externos. Antes de executar, faça uma cópia de segurança do desenho, confira a associação dos objetos à pasta `QTO` e revise os nomes das superfícies e demais entradas.
